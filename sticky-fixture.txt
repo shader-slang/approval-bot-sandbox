@@ -1,0 +1,1 @@
+Observe two trusted fast-forward head updates
