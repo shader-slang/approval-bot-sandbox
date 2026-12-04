@@ -1,1 +1,2 @@
 Try approval of a superseded commit
+Content changed after review.
