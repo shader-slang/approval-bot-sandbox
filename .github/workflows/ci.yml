@@ -1,0 +1,17 @@
+name: Sandbox CI
+
+on:
+  pull_request:
+    branches: [main]
+  merge_group:
+    types: [checks_requested]
+  push:
+    branches: [main]
+
+permissions: {}
+
+jobs:
+  sandbox-ci:
+    runs-on: ubuntu-latest
+    steps:
+      - run: 'true'

@@ -1,0 +1,47 @@
+name: App approval smoke test
+
+on:
+  workflow_dispatch:
+    inputs:
+      pull-request:
+        description: Number of an open sandbox PR targeting main
+        required: true
+        type: string
+
+permissions: {}
+
+jobs:
+  approve:
+    if: github.repository == 'shader-slang/approval-bot-sandbox' && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    environment: approval-smoke
+    steps:
+      - name: Create a sandbox App token
+        uses: actions/create-github-app-token@f418cff399f7aef4c2f0ad47e25ca7a6abbdd6fc # v3.4.0
+        id: app-token
+        with:
+          client-id: ${{ vars.APP_CLIENT_ID }}
+          private-key: ${{ secrets.APP_PRIVATE_KEY }}
+          permission-pull-requests: write
+      - name: Approve the current PR head
+        env:
+          GH_TOKEN: ${{ steps.app-token.outputs.token }}
+          PR_NUMBER: ${{ inputs.pull-request }}
+        run: |
+          if [[ ! "$PR_NUMBER" =~ ^[1-9][0-9]*$ ]]; then
+            echo 'Enter a pull request number.' >&2
+            exit 1
+          fi
+
+          pull="repos/$GITHUB_REPOSITORY/pulls/$PR_NUMBER"
+          head_sha=$(gh api "$pull" --jq 'select(.state == "open" and .draft == false and .base.ref == "main") | .head.sha')
+          if [[ ! "$head_sha" =~ ^[0-9a-f]{40}$ ]]; then
+            echo 'The pull request must be open, ready for review, and target main.' >&2
+            exit 1
+          fi
+
+          gh api --method POST "$pull/reviews" \
+            -f event=APPROVE \
+            -f "commit_id=$head_sha" \
+            -f 'body=Sandbox approval from the dedicated GitHub App.' \
+            --jq '{id, state, commit_id, reviewer: .user.login, html_url}'
