@@ -1,0 +1,33 @@
+name: Sticky head evidence probe
+
+on:
+  push:
+    branches: ['sticky-probe/**']
+  pull_request_target:
+    branches: [main]
+    types: [synchronize]
+
+permissions: {}
+
+jobs:
+  observe:
+    if: github.repository == 'shader-slang/approval-bot-sandbox'
+    runs-on: ubuntu-latest
+    steps:
+      - name: Print GitHub's ref transition and sender
+        run: |
+          jq -c --arg event "$GITHUB_EVENT_NAME" '{
+            event: $event,
+            action,
+            pullRequest: .number,
+            sourceRepository: (.pull_request.head.repo.full_name // .repository.full_name),
+            ref: (.pull_request.head.ref // .ref),
+            before,
+            after,
+            forced,
+            created,
+            deleted,
+            senderId: .sender.id,
+            senderLogin: .sender.login,
+            senderType: .sender.type
+          }' "$GITHUB_EVENT_PATH"

@@ -1,0 +1,80 @@
+name: Sticky head sandbox fixtures
+
+on:
+  workflow_dispatch:
+    inputs:
+      experiment:
+        required: true
+        description: Select a sandbox-only fixture
+        type: choice
+        options: [app-update, actions-update, old-review]
+      pull-request:
+        description: PR number for old-review
+        type: string
+      old-head:
+        description: Previously reviewed SHA for old-review
+        type: string
+
+permissions: {}
+
+jobs:
+  app-update:
+    if: github.repository == 'shader-slang/approval-bot-sandbox' && github.ref == 'refs/heads/main' && inputs.experiment == 'app-update'
+    runs-on: ubuntu-latest
+    environment: approval-smoke
+    steps:
+      - uses: actions/create-github-app-token@f418cff399f7aef4c2f0ad47e25ca7a6abbdd6fc # v3.4.0
+        id: token
+        with:
+          client-id: ${{ vars.APP_CLIENT_ID }}
+          private-key: ${{ secrets.APP_PRIVATE_KEY }}
+          permission-contents: write
+      - name: Add a file to the App fixture branch
+        env:
+          GH_TOKEN: ${{ steps.token.outputs.token }}
+        run: |
+          gh api --method PUT "repos/$GITHUB_REPOSITORY/contents/sticky-app-update.txt" \
+            -f branch=sticky-probe/managed-app \
+            -f 'message=Add App-authenticated sandbox update' \
+            -f content=QXBwIGZpeHR1cmUK --jq '.commit.sha'
+
+  actions-update:
+    if: github.repository == 'shader-slang/approval-bot-sandbox' && github.ref == 'refs/heads/main' && inputs.experiment == 'actions-update'
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - name: Add a file to the Actions fixture branch
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh api --method PUT "repos/$GITHUB_REPOSITORY/contents/sticky-actions-update.txt" \
+            -f branch=sticky-probe/managed-actions \
+            -f 'message=Add Actions-authenticated sandbox update' \
+            -f content=QWN0aW9ucyBmaXh0dXJlCg== --jq '.commit.sha'
+
+  old-review:
+    if: github.repository == 'shader-slang/approval-bot-sandbox' && github.ref == 'refs/heads/main' && inputs.experiment == 'old-review'
+    runs-on: ubuntu-latest
+    environment: approval-smoke
+    steps:
+      - uses: actions/create-github-app-token@f418cff399f7aef4c2f0ad47e25ca7a6abbdd6fc # v3.4.0
+        id: token
+        with:
+          client-id: ${{ vars.APP_CLIENT_ID }}
+          private-key: ${{ secrets.APP_PRIVATE_KEY }}
+          permission-pull-requests: write
+      - name: Try to approve a superseded sandbox head
+        env:
+          GH_TOKEN: ${{ steps.token.outputs.token }}
+          PR_NUMBER: ${{ inputs.pull-request }}
+          OLD_HEAD: ${{ inputs.old-head }}
+        run: |
+          [[ "$PR_NUMBER" =~ ^[1-9][0-9]*$ && "$OLD_HEAD" =~ ^[0-9a-f]{40}$ ]]
+          pull="repos/$GITHUB_REPOSITORY/pulls/$PR_NUMBER"
+          head=$(gh api "$pull" --jq 'select(.state == "open" and .head.ref == "sticky-probe/managed-race" and .head.repo.full_name == "shader-slang/approval-bot-sandbox" and .base.ref == "main") | .head.sha')
+          [[ "$head" =~ ^[0-9a-f]{40}$ && "$head" != "$OLD_HEAD" ]]
+          gh api --paginate "$pull/commits" --jq '.[].sha' | grep -Fx "$OLD_HEAD"
+          gh api --method POST "$pull/reviews" -f event=APPROVE -f "commit_id=$OLD_HEAD" \
+            -f 'body=Sandbox experiment submitting a review for a superseded head.' \
+            --jq '{id, state, commit_id, html_url}'
