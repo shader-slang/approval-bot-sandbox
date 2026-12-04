@@ -1,0 +1,1 @@
+This fixture exercises native GitHub App review eligibility.
