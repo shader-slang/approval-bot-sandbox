@@ -1,0 +1,1 @@
+This fixture tests the sandbox merge queue with branch protections enforced.
