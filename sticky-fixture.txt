@@ -1,0 +1,1 @@
+Observe a branch that moves away and returns to a prior SHA
