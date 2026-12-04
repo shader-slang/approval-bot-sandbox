@@ -1,0 +1,1 @@
+This fixture tests explicitly withdrawing a rejected sandbox queue entry.
