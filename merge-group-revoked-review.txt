@@ -1,0 +1,1 @@
+This fixture should be rejected by a live merge-group review check.
