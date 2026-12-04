@@ -1,2 +1,3 @@
 Observe two trusted fast-forward head updates
 Trusted head update 1
+Trusted head update 2
