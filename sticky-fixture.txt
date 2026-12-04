@@ -1,0 +1,1 @@
+Try approval of a superseded commit
