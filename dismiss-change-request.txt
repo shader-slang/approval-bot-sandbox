@@ -1,0 +1,1 @@
+This fixture exercises dismissal by a pull request author with Write access.
