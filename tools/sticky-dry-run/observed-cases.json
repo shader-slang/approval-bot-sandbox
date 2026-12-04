@@ -1,0 +1,118 @@
+{
+  "trustedFixtureActorIds": [
+    10618364
+  ],
+  "cases": {
+    "managed-human": {
+      "pullRequest": 4,
+      "approvedHead": "6227cf4eebb26546c87834b56e76c86162f7be2c",
+      "currentHead": "ef1e459cacf94cec48477411fbbc4088468dd897",
+      "protectedSource": true,
+      "updates": [
+        {
+          "before": "6227cf4eebb26546c87834b56e76c86162f7be2c",
+          "after": "ffd647e8533e7b417fc4ea7afcaa673010d66171",
+          "senderId": 10618364,
+          "senderLogin": "tangent-vector",
+          "senderType": "User",
+          "forced": false,
+          "created": false,
+          "deleted": false
+        },
+        {
+          "before": "ffd647e8533e7b417fc4ea7afcaa673010d66171",
+          "after": "ef1e459cacf94cec48477411fbbc4088468dd897",
+          "senderId": 10618364,
+          "senderLogin": "tangent-vector",
+          "senderType": "User",
+          "forced": false,
+          "created": false,
+          "deleted": false
+        }
+      ]
+    },
+    "managed-app": {
+      "pullRequest": 5,
+      "approvedHead": "3a1626ae80a1734f3202e449decc9fdc8ddfac54",
+      "currentHead": "a2b1910cb89e064b778efa46f89b2ad84fb901cf",
+      "protectedSource": true,
+      "updates": [
+        {
+          "before": "3a1626ae80a1734f3202e449decc9fdc8ddfac54",
+          "after": "bcc844c9e5f81a3e8d85107a4bf0d365eafc13e0",
+          "senderId": 364983804,
+          "senderLogin": "slang-approval-sandbox[bot]",
+          "senderType": "Bot",
+          "forced": false,
+          "created": false,
+          "deleted": false
+        },
+        {
+          "before": "bcc844c9e5f81a3e8d85107a4bf0d365eafc13e0",
+          "after": "a2b1910cb89e064b778efa46f89b2ad84fb901cf",
+          "senderId": 10618364,
+          "senderLogin": "tangent-vector",
+          "senderType": "User",
+          "forced": false,
+          "created": false,
+          "deleted": false
+        }
+      ]
+    },
+    "managed-actions": {
+      "pullRequest": 6,
+      "approvedHead": "5e1620b9917840b69c5fae2fce6f104185e3df69",
+      "currentHead": "864358a4c21af02aeabd270248c28b60846b73af",
+      "protectedSource": true,
+      "updates": [
+        {
+          "before": "5e1620b9917840b69c5fae2fce6f104185e3df69",
+          "after": "864358a4c21af02aeabd270248c28b60846b73af",
+          "senderId": 41898282,
+          "senderLogin": "github-actions[bot]",
+          "senderType": "Bot",
+          "forced": false,
+          "created": false,
+          "deleted": false
+        }
+      ]
+    },
+    "unmanaged-rewind": {
+      "pullRequest": 8,
+      "approvedHead": "99f576c34b0928064d35acdea06e63c0837e940f",
+      "currentHead": "99f576c34b0928064d35acdea06e63c0837e940f",
+      "protectedSource": false,
+      "updates": [
+        {
+          "before": "99f576c34b0928064d35acdea06e63c0837e940f",
+          "after": "7006be9d7fbc373da5df49155948147d03828b34",
+          "senderId": 10618364,
+          "senderLogin": "tangent-vector",
+          "senderType": "User",
+          "forced": false,
+          "created": false,
+          "deleted": false
+        },
+        {
+          "before": "7006be9d7fbc373da5df49155948147d03828b34",
+          "after": "99f576c34b0928064d35acdea06e63c0837e940f",
+          "senderId": 10618364,
+          "senderLogin": "tangent-vector",
+          "senderType": "User",
+          "forced": true,
+          "created": false,
+          "deleted": false
+        }
+      ]
+    }
+  },
+  "forceClockFixture": {
+    "pullRequest": 6,
+    "commentCreatedAt": "2026-12-04T23:02:06Z",
+    "pushDeliveryAt": "2026-12-04T23:01:38.95Z"
+  },
+  "revokeFixture": {
+    "pullRequest": 4,
+    "commentCreatedAt": "2026-12-04T23:02:05Z"
+  }
+}
