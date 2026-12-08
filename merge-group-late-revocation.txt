@@ -1,0 +1,1 @@
+This fixture withdraws approval after the sandbox merge-group check passes.

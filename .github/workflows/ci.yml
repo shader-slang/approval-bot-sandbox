@@ -8,10 +8,45 @@ on:
   push:
     branches: [main]
 
-permissions: {}
+permissions:
+  contents: read
+  pull-requests: read
 
 jobs:
   sandbox-ci:
     runs-on: ubuntu-latest
     steps:
+      - name: Require a current approval for the sandbox merge group
+        if: github.event_name == 'merge_group'
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GROUP_HEAD: ${{ github.event.merge_group.head_sha }}
+        shell: bash
+        run: |
+          # This sandbox queues one PR per merge group. Match its entry to the
+          # merge-group SHA so a check on another PR cannot satisfy this check.
+          queue_query='
+            query($owner:String!,$repo:String!) {
+              repository(owner:$owner,name:$repo) {
+                mergeQueue(branch:"main") {
+                  entries(first:100) {
+                    nodes {
+                      headCommit { oid }
+                      pullRequest { number reviewDecision }
+                    }
+                  }
+                }
+              }
+            }'
+          queue=$(gh api graphql -f query="$queue_query" \
+            -f owner="$GITHUB_REPOSITORY_OWNER" -f repo="${GITHUB_REPOSITORY#*/}")
+          entries=$(jq -c --arg head "$GROUP_HEAD" '
+            [.data.repository.mergeQueue.entries.nodes[] |
+              select(.headCommit.oid == $head) | .pullRequest]
+          ' <<<"$queue")
+          echo "Merge group review decisions: $entries"
+          if ! jq -e 'length == 1 and .[0].reviewDecision == "APPROVED"' <<<"$entries" >/dev/null; then
+            echo 'The merge-group PR must still be approved.' >&2
+            exit 1
+          fi
       - run: 'true'

@@ -1,1 +1,2 @@
-Observe a head update made by the built-in Actions token
+Try approval of a superseded commit
+Content changed after review.
