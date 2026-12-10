@@ -1,0 +1,2 @@
+Sandbox sticky-renewal fixture with a distinct PR author.
+Human-authenticated fixture update after the source review.
