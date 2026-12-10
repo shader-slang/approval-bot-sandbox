@@ -67,9 +67,6 @@ jobs:
             [.[] | select(.number == $number)] |
             if length == 1 then .[0] else empty end
           ' <<<"$OPT_IN") || reject 'The PR is outside the sandbox allowlist.'
-          if [[ -z "$enrollment" ]]; then
-            reject 'The PR is outside the sandbox allowlist.'
-          fi
           grant_id=$(jq -r '.reviewId // empty' <<<"$enrollment")
           [[ "$grant_id" =~ ^[1-9][0-9]*$ ]] || reject 'No source approval is configured for this PR.'
 
@@ -82,6 +79,13 @@ jobs:
             .head.repo.full_name == $repo and .head.ref == $enrollment.branch and
             .head.sha == $head
           ' <<<"$pr" >/dev/null || reject 'The live PR does not match the enrolled author, branch, and head.'
+
+          source_ref=$(jq -nr --argjson enrollment "$enrollment" '$enrollment.branch | @uri')
+          rules=$(gh api "repos/$GITHUB_REPOSITORY/rules/branches/$source_ref")
+          jq -e '
+            any(.[]; .type == "deletion" and .ruleset_id == 28790877) and
+            any(.[]; .type == "non_fast_forward" and .ruleset_id == 28790877)
+          ' <<<"$rules" >/dev/null || reject 'The source ref is outside the managed branch protection.'
 
           # The local operator established the source grant and the push chain.
           # Recheck the current review state and dismissal before posting.
