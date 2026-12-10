@@ -1,0 +1,126 @@
+name: Sandbox sticky renewal pilot
+
+on:
+  workflow_dispatch:
+    inputs:
+      operation:
+        type: choice
+        options: [renew, create-fixture]
+        required: true
+      pull-request:
+        description: Explicitly enrolled PR number for renewal
+        type: string
+      expected-head:
+        description: Exact head verified by the local evaluator
+        type: string
+
+permissions: {}
+
+jobs:
+  create-fixture:
+    if: github.repository == 'shader-slang/approval-bot-sandbox' && github.ref == 'refs/heads/main' && inputs.operation == 'create-fixture'
+    runs-on: ubuntu-latest
+    permissions:
+      pull-requests: write
+    steps:
+      - name: Open the sandbox PR under a distinct test identity
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh api --method POST "repos/$GITHUB_REPOSITORY/pulls" \
+            -f base=main -f head=sticky-probe/managed-renewal-actions-author \
+            -f 'title=Sticky renewal fixture with an Actions bot author' \
+            -f 'body=Sandbox-only fixture using a distinct GitHub identity. The production policy would decline this author.' \
+            --jq '{number, url: .html_url, author: .user.login, head: .head.sha}'
+
+  renew:
+    if: github.repository == 'shader-slang/approval-bot-sandbox' && github.ref == 'refs/heads/main' && inputs.operation == 'renew'
+    runs-on: ubuntu-latest
+    environment: approval-smoke
+    concurrency:
+      group: sticky-sandbox-pr-${{ inputs.pull-request }}
+      cancel-in-progress: false
+    steps:
+      - name: Issue a sandbox PR-scoped credential
+        uses: actions/create-github-app-token@f418cff399f7aef4c2f0ad47e25ca7a6abbdd6fc # v3.4.0
+        id: token
+        with:
+          client-id: ${{ vars.APP_CLIENT_ID }}
+          private-key: ${{ secrets.APP_PRIVATE_KEY }}
+          permission-pull-requests: write
+      - name: Renew a verified stale review for the evaluated head
+        env:
+          GH_TOKEN: ${{ steps.token.outputs.token }}
+          OPT_IN: ${{ vars.STICKY_SANDBOX_PRS }}
+          PR_NUMBER: ${{ inputs.pull-request }}
+          EXPECTED_HEAD: ${{ inputs.expected-head }}
+        shell: bash
+        run: |
+          reject() {
+            echo "$1" >&2
+            exit 1
+          }
+
+          [[ "$PR_NUMBER" =~ ^[1-9][0-9]*$ && "$EXPECTED_HEAD" =~ ^[0-9a-f]{40}$ ]] ||
+            reject 'Provide a PR number and an exact head SHA.'
+          enrollment=$(jq -ce --argjson number "$PR_NUMBER" '
+            [.[] | select(.number == $number)] |
+            if length == 1 then .[0] else empty end
+          ' <<<"$OPT_IN") || reject 'The PR is outside the sandbox allowlist.'
+          if [[ -z "$enrollment" ]]; then
+            reject 'The PR is outside the sandbox allowlist.'
+          fi
+          grant_id=$(jq -r '.reviewId // empty' <<<"$enrollment")
+          [[ "$grant_id" =~ ^[1-9][0-9]*$ ]] || reject 'No source approval is configured for this PR.'
+
+          pull="repos/$GITHUB_REPOSITORY/pulls/$PR_NUMBER"
+          pr=$(gh api "$pull")
+          jq -e --arg repo "$GITHUB_REPOSITORY" --arg head "$EXPECTED_HEAD" --argjson enrollment "$enrollment" '
+            .state == "open" and .draft == false and
+            .user.id == $enrollment.authorId and
+            .base.repo.full_name == $repo and .base.ref == "main" and
+            .head.repo.full_name == $repo and .head.ref == $enrollment.branch and
+            .head.sha == $head
+          ' <<<"$pr" >/dev/null || reject 'The live PR does not match the enrolled author, branch, and head.'
+
+          # The local operator established the source grant and the push chain.
+          # Recheck the current review state and dismissal before posting.
+          grant=$(gh api "$pull/reviews/$grant_id")
+          jq -e --argjson enrollment "$enrollment" '
+            .state == "DISMISSED" and .user.type == "User" and
+            .user.id == $enrollment.reviewerId and .user.id != $enrollment.authorId and
+            .commit_id == $enrollment.reviewedHead
+          ' <<<"$grant" >/dev/null || reject 'The recorded human approval no longer matches the enrolled grant.'
+          timeline=$(gh api --paginate --slurp "repos/$GITHUB_REPOSITORY/issues/$PR_NUMBER/timeline?per_page=100")
+          jq -e --arg id "$grant_id" '
+            [ .[][] | select(.event == "review_dismissed" and (.dismissed_review.review_id|tostring) == $id) ] |
+            length == 1 and .[0].dismissed_review.state == "approved" and
+            (.[0].dismissed_review.dismissal_commit_id | type) == "string" and
+            .[0].dismissed_review.dismissal_message == null
+          ' <<<"$timeline" >/dev/null || reject 'The source approval was not demonstrably dismissed as stale.'
+
+          reviews=$(gh api --paginate --slurp "$pull/reviews?per_page=100")
+          submitted_at=$(jq -er '.submitted_at' <<<"$grant")
+          jq -e --argjson reviews "$reviews" --arg submitted "$submitted_at" '
+            [ $reviews[][] | select(.user.login == "slang-approval-sandbox[bot]") | (.id|tostring) ] as $own |
+            any(.[][]; (.dismissed_review.review_id|tostring) as $id |
+              .event == "review_dismissed" and .created_at >= $submitted and
+              ($own|index($id)) != null and .dismissed_review.state == "approved" and
+              (.dismissed_review.dismissal_commit_id == null or .dismissed_review.dismissal_message != null)) | not
+          ' <<<"$timeline" >/dev/null || reject 'A manual dismissal blocks this renewal.'
+
+          query='query($number:Int!) { repository(owner:"shader-slang",name:"approval-bot-sandbox") { pullRequest(number:$number) { reviewDecision headRefOid } } }'
+          current=$(gh api graphql -f query="$query" -F number="$PR_NUMBER" --jq '.data.repository.pullRequest')
+          [[ "$(jq -er '.headRefOid' <<<"$current")" == "$EXPECTED_HEAD" ]] ||
+            reject 'The PR head moved during the renewal check.'
+          if [[ "$(jq -r '.reviewDecision' <<<"$current")" == 'APPROVED' ]]; then
+            echo 'Skipped because the PR already has a counting approval.'
+            exit 0
+          fi
+          [[ "$(jq -r '.reviewDecision' <<<"$current")" == 'REVIEW_REQUIRED' ]] ||
+            reject 'The current review decision does not permit renewal.'
+
+          body="Sandbox pilot renewal of [human review $grant_id](https://github.com/$GITHUB_REPOSITORY/pull/$PR_NUMBER#pullrequestreview-$grant_id)."
+          gh api --method POST "$pull/reviews" -f event=APPROVE \
+            -f "commit_id=$EXPECTED_HEAD" -f "body=$body" \
+            --jq '{id,state,commit_id,reviewer: .user.login,html_url}'
