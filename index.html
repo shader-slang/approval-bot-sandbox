@@ -1,37 +1,55 @@
 <!doctype html>
 <!--
-  Shows the progress of the Slang committers toward the components of the
-  review policy. The page renders progress.json, the file next to it, which the
-  workflow update-review-policy.yml of shader-slang/slang replaces every week.
-  The address "#<login>" shows one committer, and no fragment lists them all.
+  Shows how the review policy of Slang is doing: how long the committers' pull
+  requests wait for an approval, and how far each committer is from qualifying
+  for more components. The page renders progress.json, the file next to it,
+  which the workflow update-review-policy.yml of shader-slang/slang replaces
+  every week. The address "#<login>" shows one committer, and no fragment
+  shows the whole team.
 -->
 <html lang="en">
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta name="robots" content="noindex" />
-    <title>Slang review policy: progress</title>
+    <title>Slang review policy</title>
     <style>
       /* The page sets its own background and text color for both schemes. A
          browser that shows the page inside another one may keep that one's
-         background, and the default text color would then not be readable. */
+         background, and the default text color would then not be readable.
+         The three series colors are checked against both backgrounds for
+         readers with a color vision deficiency. */
       :root {
         color-scheme: light dark;
         --background: #ffffff;
         --text: #1f2328;
+        --text-secondary: #59636e;
         --link: #0969da;
         --line: #d0d7de;
+        --grid: #eaeef2;
         --good: #1a7f37;
         --short: #9a6700;
+        --bad: #cf222e;
+        --series-1: #257de0;
+        --series-2: #f47230;
+        --series-3: #00b894;
+        --muted-mark: #8c959f;
       }
       @media (prefers-color-scheme: dark) {
         :root {
           --background: #0d1117;
           --text: #e6edf3;
+          --text-secondary: #9198a1;
           --link: #58a6ff;
           --line: #30363d;
+          --grid: #21262d;
           --good: #3fb950;
           --short: #d29922;
+          --bad: #f85149;
+          --series-1: #338ced;
+          --series-2: #e76624;
+          --series-3: #00a888;
+          --muted-mark: #6e7681;
         }
       }
       html {
@@ -56,6 +74,10 @@
       h2 {
         font-size: 1.2rem;
         margin-top: 2rem;
+      }
+      h3 {
+        font-size: 1rem;
+        margin: 1.6rem 0 0.2rem;
       }
       table {
         border-collapse: collapse;
@@ -94,6 +116,163 @@
         color: var(--short);
         font-weight: 600;
       }
+      .secondary {
+        color: var(--text-secondary);
+      }
+      .tiles {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(13rem, 1fr));
+        gap: 0.8rem;
+        margin: 0.8rem 0;
+      }
+      .tile {
+        border: 1px solid var(--line);
+        border-radius: 6px;
+        padding: 0.7rem 0.9rem;
+      }
+      .tile .label,
+      .tile .note {
+        color: var(--text-secondary);
+        font-size: 0.9em;
+      }
+      .tile .value {
+        font-size: 1.7rem;
+        font-weight: 600;
+        line-height: 1.35;
+      }
+      .better {
+        color: var(--good);
+      }
+      .worse {
+        color: var(--bad);
+      }
+      .legend {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 0.2rem 1.4rem;
+        color: var(--text-secondary);
+        font-size: 0.9em;
+      }
+      .key {
+        display: inline-block;
+        vertical-align: middle;
+        margin-right: 0.4rem;
+      }
+      .key.line {
+        width: 18px;
+        border-top: 2px solid var(--series-1);
+      }
+      .key.dot {
+        width: 8px;
+        height: 8px;
+        border-radius: 50%;
+        background: var(--muted-mark);
+      }
+      .key.above {
+        border: 5px solid transparent;
+        border-top-width: 0;
+        border-bottom: 8px solid var(--muted-mark);
+      }
+      .key.box {
+        width: 10px;
+        height: 10px;
+        border-radius: 2px;
+      }
+      .s1 {
+        fill: var(--series-1);
+        background: var(--series-1);
+      }
+      .s2 {
+        fill: var(--series-2);
+        background: var(--series-2);
+      }
+      .s3 {
+        fill: var(--series-3);
+        background: var(--series-3);
+      }
+      .chart {
+        position: relative;
+        margin: 0.4rem 0;
+      }
+      .chart svg {
+        display: block;
+        width: 100%;
+        height: auto;
+      }
+      .chart text {
+        fill: var(--text-secondary);
+        font-size: 12px;
+        font-variant-numeric: tabular-nums;
+      }
+      .chart text.direct {
+        fill: var(--text);
+        font-weight: 600;
+      }
+      .chart .grid {
+        stroke: var(--grid);
+      }
+      .chart .axis {
+        stroke: var(--line);
+      }
+      .chart .hair {
+        stroke: var(--text-secondary);
+      }
+      .chart .band {
+        fill: var(--grid);
+      }
+      .chart .trend {
+        fill: none;
+        stroke: var(--series-1);
+        stroke-width: 2;
+        stroke-linejoin: round;
+        stroke-linecap: round;
+      }
+      .chart .week {
+        fill: var(--muted-mark);
+      }
+      .chart .end {
+        fill: var(--series-1);
+        stroke: var(--background);
+        stroke-width: 2;
+      }
+      .tip {
+        position: absolute;
+        z-index: 1;
+        pointer-events: none;
+        background: var(--background);
+        border: 1px solid var(--line);
+        border-radius: 6px;
+        box-shadow: 0 2px 8px rgba(0, 0, 0, 0.18);
+        padding: 0.4rem 0.7rem;
+        font-size: 0.88em;
+        white-space: nowrap;
+      }
+      .tip[hidden] {
+        display: none;
+      }
+      .tip div + div {
+        color: var(--text-secondary);
+      }
+      .tip strong {
+        color: var(--text);
+        font-variant-numeric: tabular-nums;
+      }
+      .wait {
+        display: inline-block;
+        height: 0.55rem;
+        margin-right: 0.6rem;
+        border-radius: 0 4px 4px 0;
+        vertical-align: middle;
+        background: var(--series-1);
+      }
+      details {
+        margin: 0.6rem 0;
+        overflow-x: auto;
+      }
+      summary {
+        cursor: pointer;
+        color: var(--link);
+      }
       footer {
         margin-top: 2.5rem;
         font-size: 0.9em;
@@ -102,7 +281,7 @@
     </style>
   </head>
   <body>
-    <main id="page"><p>Loading the progress.</p></main>
+    <main id="page"><p>Loading the data.</p></main>
     <footer id="footer"></footer>
     <script>
       "use strict";
@@ -116,7 +295,17 @@
         return node;
       }
 
+      // Creates an SVG element with the given attributes and children.
+      function svg(tag, attributes, ...children) {
+        const node = document.createElementNS("http://www.w3.org/2000/svg", tag);
+        for (const [name, value] of Object.entries(attributes || {})) node.setAttribute(name, value);
+        node.append(...children.flat());
+        return node;
+      }
+
       const code = (text) => el("code", null, text);
+      const key = (kind) => el("span", { className: `key ${kind}` });
+      const committerLink = (login) => el("a", { href: "#" + encodeURIComponent(login) }, code(login));
 
       // Returns the names as code spans separated by commas.
       function codeList(names) {
@@ -132,6 +321,540 @@
       }
 
       const metCell = (holds) => el("td", { className: holds ? "met" : "unmet" }, holds ? "met" : "not met");
+
+      // Writes a number with at most one decimal.
+      const short = (value) => String(Math.round(value * 10) / 10);
+
+      // Writes a waiting time, which the data gives in hours.
+      function formatHours(hours) {
+        if (hours === null || hours === undefined) return "–";
+        if (hours < 1) return `${Math.round(hours * 60)} min`;
+        return hours < 48 ? `${short(hours)} h` : `${short(hours / 24)} days`;
+      }
+
+      // Writes `part` as a percentage of `whole`.
+      const formatShare = (part, whole) => (whole ? `${Math.round((100 * part) / whole)}%` : "–");
+
+      // Writes the day a week starts on, as in "9 Mar 2026".
+      function formatDay(day) {
+        return new Date(day + "T00:00:00Z").toLocaleDateString("en-GB", {
+          day: "numeric",
+          month: "short",
+          year: "numeric",
+          timeZone: "UTC",
+        });
+      }
+
+      // Every weekly chart is drawn in these units and scaled to the page.
+      const WIDTH = 920;
+      const PLOT = { left: 46, right: 62, top: 16, height: 200, bottom: 28 };
+      const HOUR_STEPS = [1, 2, 4, 6, 12, 24, 48, 72, 96, 168, 336, 672, 1344];
+      const COUNT_STEPS = [1, 2, 5, 10, 20, 50, 100, 200, 500, 1000];
+
+      // Returns the axis ticks from 0 up to at least `max`, at the smallest of
+      // `steps` that needs no more than 5 intervals.
+      function ticksUpTo(max, steps) {
+        const step = steps.find((candidate) => max / candidate <= 5) || steps[steps.length - 1];
+        const intervals = Math.max(1, Math.ceil(max / step));
+        return Array.from({ length: intervals + 1 }, (_, index) => index * step);
+      }
+
+      const hourTick = (hours) => (hours && hours % 24 === 0 ? `${hours / 24} d` : hours ? `${hours} h` : "0");
+
+      // Builds a chart with one position per week: the gridlines and labels
+      // of `ticks`, the months along the weeks, and a readout that follows the
+      // pointer or the arrow keys from week to week. `draw` adds the marks and
+      // returns the function that marks the week being read, and `describe`
+      // returns the lines of the readout for a week.
+      function weeklyChart(weeks, ticks, tickLabel, label, draw, describe) {
+        const height = PLOT.top + PLOT.height + PLOT.bottom;
+        const band = (WIDTH - PLOT.left - PLOT.right) / weeks.length;
+        const top = ticks[ticks.length - 1];
+        const frame = {
+          band,
+          x: (index) => PLOT.left + (index + 0.5) * band,
+          y: (value) => PLOT.top + PLOT.height * (1 - value / top),
+          root: svg("svg", { viewBox: `0 0 ${WIDTH} ${height}`, role: "img", "aria-label": label, tabindex: 0 }),
+        };
+        for (const tick of ticks) {
+          const y = frame.y(tick);
+          frame.root.append(
+            svg("line", { x1: PLOT.left, x2: WIDTH - PLOT.right, y1: y, y2: y, class: tick ? "grid" : "axis" }),
+            svg("text", { x: PLOT.left - 8, y: y + 4, "text-anchor": "end" }, tickLabel(tick)),
+          );
+        }
+        let labeled = false;
+        weeks.forEach((week, index) => {
+          if (index === 0 || weeks[index - 1].slice(0, 7) === week.slice(0, 7)) return;
+          const date = new Date(week + "T00:00:00Z");
+          const month = date.toLocaleDateString("en-GB", { month: "short", timeZone: "UTC" });
+          const text = labeled && date.getUTCMonth() ? month : `${month} ${date.getUTCFullYear()}`;
+          labeled = true;
+          frame.root.append(svg("text", { x: PLOT.left + index * band, y: height - 9 }, text));
+        });
+        const mark = draw(frame);
+
+        const tip = el("div", { className: "tip", hidden: true });
+        const container = el("div", { className: "chart" }, frame.root, tip);
+        let current = null;
+        const show = (index) => {
+          current = index;
+          mark(index);
+          tip.hidden = index === null;
+          if (index === null) return;
+          tip.replaceChildren(...describe(index));
+          const scale = container.clientWidth / WIDTH;
+          const x = frame.x(index) * scale;
+          const fits = x + 14 + tip.offsetWidth <= container.clientWidth;
+          tip.style.left = `${Math.max(0, fits ? x + 14 : x - 14 - tip.offsetWidth)}px`;
+          tip.style.top = `${PLOT.top * scale}px`;
+        };
+        // The whole height of a week is its target, so the pointer does not
+        // have to land on a mark.
+        weeks.forEach((_, index) => {
+          const target = svg("rect", {
+            x: PLOT.left + index * band,
+            y: PLOT.top,
+            width: band,
+            height: PLOT.height,
+            fill: "transparent",
+          });
+          target.addEventListener("pointerenter", () => show(index));
+          frame.root.append(target);
+        });
+        const last = weeks.length - 1;
+        frame.root.addEventListener("pointerleave", () => show(null));
+        frame.root.addEventListener("focus", () => show(current === null ? last : current));
+        frame.root.addEventListener("blur", () => show(null));
+        frame.root.addEventListener("keydown", (event) => {
+          const step = { ArrowLeft: -1, ArrowRight: 1 }[event.key];
+          if (!step) return;
+          event.preventDefault();
+          show(Math.min(last, Math.max(0, (current === null ? last : current) + step)));
+        });
+        return container;
+      }
+
+      // Returns a line of a readout: a key, the value, and what the value is.
+      const readout = (keyKind, value, text) => el("div", null, keyKind ? key(keyKind) : "", el("strong", null, value), ` ${text}`);
+
+      // Draws, week by week, the average wait for the first approval: the
+      // average of the last weeks together as a line, because one week has too
+      // few pull requests for a steady average, and each week's own as a dot.
+      function approvalChart(reviews, weekly) {
+        const trailing = weekly.trailingFirstApprovalAverageHours;
+        const averages = weekly.firstApprovalAverageHours;
+        const span = reviews.trendWeeks;
+        const ticks = ticksUpTo(Math.max(24, ...trailing.filter((hours) => hours !== null)), HOUR_STEPS);
+        const top = ticks[ticks.length - 1];
+        const above = averages.some((hours) => hours > top);
+
+        const draw = (frame) => {
+          const hair = svg("line", { y1: PLOT.top, y2: PLOT.top + PLOT.height, class: "hair", visibility: "hidden" });
+          frame.root.append(hair);
+          // A week whose own average is above the scale is drawn as a triangle
+          // at the top, so that a single bad week does not flatten the line.
+          averages.forEach((hours, index) => {
+            if (hours === null) return;
+            const x = frame.x(index);
+            if (hours <= top) frame.root.append(svg("circle", { cx: x, cy: frame.y(hours), r: 3, class: "week" }));
+            else
+              frame.root.append(
+                svg("path", { d: `M${x - 4.5},${PLOT.top + 4} L${x + 4.5},${PLOT.top + 4} L${x},${PLOT.top - 4} Z`, class: "week" }),
+              );
+          });
+          // The line breaks where no pull request was approved in the weeks
+          // that a point covers.
+          let path = "";
+          trailing.forEach((hours, index) => {
+            if (hours === null) return;
+            const start = index === 0 || trailing[index - 1] === null;
+            const point = `${frame.x(index)},${frame.y(hours)}`;
+            path += start ? `M${point} L${point} ` : `L${point} `;
+          });
+          frame.root.append(svg("path", { d: path, class: "trend" }));
+          const end = trailing.reduce((found, hours, index) => (hours === null ? found : index), -1);
+          const dot = svg("circle", { r: 4.5, class: "end", visibility: "hidden" });
+          frame.root.append(dot);
+          if (end >= 0) {
+            const x = frame.x(end);
+            const y = frame.y(trailing[end]);
+            frame.root.append(
+              svg("circle", { cx: x, cy: y, r: 4.5, class: "end" }),
+              svg("text", { x: x + 10, y: y + 4, class: "direct" }, formatHours(trailing[end])),
+            );
+          }
+          return (index) => {
+            const hours = index === null ? null : trailing[index];
+            hair.setAttribute("visibility", index === null ? "hidden" : "visible");
+            dot.setAttribute("visibility", hours === null ? "hidden" : "visible");
+            if (index === null) return;
+            hair.setAttribute("x1", frame.x(index));
+            hair.setAttribute("x2", frame.x(index));
+            if (hours === null) return;
+            dot.setAttribute("cx", frame.x(index));
+            dot.setAttribute("cy", frame.y(hours));
+          };
+        };
+        const describe = (index) => [
+          el("div", null, el("strong", null, `Week of ${formatDay(reviews.weeks[index])}`)),
+          readout("line", formatHours(trailing[index]), `average of the ${span} weeks up to this one`),
+          readout("dot", formatHours(averages[index]), "average of this week"),
+          readout("", String(weekly.approved[index]), "pull requests approved by a committer"),
+          readout("", formatHours(weekly.firstReviewAverageHours[index]), "average wait for the first review"),
+        ];
+        return [
+          el(
+            "div",
+            { className: "legend" },
+            el("span", null, key("line"), `Average of the ${span} weeks up to each week`),
+            el("span", null, key("dot"), "Average of the week alone"),
+            above ? el("span", null, key("above"), "A week's average above the scale") : [],
+          ),
+          weeklyChart(reviews.weeks, ticks, hourTick, "Average time to the first approval by week", draw, describe),
+        ];
+      }
+
+      // Draws, week by week, how many pull requests merged with a committer's
+      // approval, with the policy's approval only, and with none.
+      function mergedChart(reviews, weekly) {
+        const series = [
+          { values: weekly.approved, color: "s1", name: "Approved by a committer", text: "approved by a committer" },
+          { values: weekly.exempt, color: "s2", name: "Approved by the policy only", text: "approved by the policy only" },
+          { values: weekly.unapproved, color: "s3", name: "Merged without an approval", text: "without an approval" },
+        ];
+        const ticks = ticksUpTo(Math.max(1, ...weekly.merged), COUNT_STEPS);
+
+        const draw = (frame) => {
+          const band = svg("rect", { y: PLOT.top, width: frame.band, height: PLOT.height, class: "band", visibility: "hidden" });
+          frame.root.append(band);
+          const width = Math.min(24, frame.band - 4);
+          reviews.weeks.forEach((_, index) => {
+            const left = frame.x(index) - width / 2;
+            const drawn = series.filter((entry) => entry.values[index] > 0);
+            let below = 0;
+            drawn.forEach((entry, position) => {
+              const bottom = frame.y(below);
+              below += entry.values[index];
+              const full = bottom - frame.y(below);
+              // A gap in the background color separates a segment from the
+              // one below it. It narrows for a segment of one or two pull
+              // requests, which would otherwise disappear.
+              const height = full - (position ? Math.min(2, full / 3) : 0);
+              const y = frame.y(below);
+              // Only the end of the column is rounded.
+              const radius = position === drawn.length - 1 ? Math.min(4, width / 2, height) : 0;
+              const d =
+                `M${left},${y + height} V${y + radius} Q${left},${y} ${left + radius},${y} ` +
+                `H${left + width - radius} Q${left + width},${y} ${left + width},${y + radius} V${y + height} Z`;
+              frame.root.append(svg("path", { d, class: entry.color }));
+            });
+          });
+          return (index) => {
+            band.setAttribute("visibility", index === null ? "hidden" : "visible");
+            if (index !== null) band.setAttribute("x", PLOT.left + index * frame.band);
+          };
+        };
+        const describe = (index) => [
+          el("div", null, el("strong", null, `Week of ${formatDay(reviews.weeks[index])}`)),
+          ...series.map((entry) => readout(`box ${entry.color}`, String(entry.values[index]), entry.text)),
+          readout("", String(weekly.merged[index]), "merged in all"),
+        ];
+        return [
+          el("div", { className: "legend" }, series.map((entry) => el("span", null, key(`box ${entry.color}`), entry.name))),
+          weeklyChart(reviews.weeks, ticks, String, "Merged pull requests by week and by approval", draw, describe),
+        ];
+      }
+
+      // Returns the weekly numbers behind the two charts as a table, newest
+      // week first, for a reader who wants the numbers or cannot use a chart.
+      function weeklyTable(reviews, weekly) {
+        const columns = [
+          ["Merged", (index) => weekly.merged[index]],
+          ["Approved by a committer", (index) => weekly.approved[index]],
+          ["Approved by the policy only", (index) => weekly.exempt[index]],
+          ["Without an approval", (index) => weekly.unapproved[index]],
+          ["Average wait for the first approval", (index) => formatHours(weekly.firstApprovalAverageHours[index])],
+          [
+            `The same over ${reviews.trendWeeks} weeks`,
+            (index) => formatHours(weekly.trailingFirstApprovalAverageHours[index]),
+          ],
+          ["Approved within a day", (index) => weekly.approvedWithin1Day[index]],
+          ["Approved after more than 3 days", (index) => weekly.approvedAfter3Days[index]],
+          ["Average wait for the first review", (index) => formatHours(weekly.firstReviewAverageHours[index])],
+          ["Average from ready to merged", (index) => formatHours(weekly.readyToMergeAverageHours[index])],
+        ];
+        const rows = reviews.weeks.map((week, index) =>
+          el(
+            "tr",
+            null,
+            el("td", null, formatDay(week)),
+            columns.map(([, value]) => el("td", { className: "count" }, String(value(index)))),
+          ),
+        );
+        return el(
+          "details",
+          null,
+          el("summary", null, "The numbers of each week"),
+          el(
+            "table",
+            null,
+            el("tr", null, el("th", null, "Week of"), columns.map(([name]) => el("th", null, name))),
+            rows.reverse(),
+          ),
+        );
+      }
+
+      const tile = (label, value, note) =>
+        el(
+          "div",
+          { className: "tile" },
+          el("div", { className: "label" }, label),
+          el("div", { className: "value" }, value),
+          el("div", { className: "note" }, note),
+        );
+
+      // Says how `now` compares with `before`, in the color of a change for
+      // the better or for the worse. `format` writes the difference, and
+      // `lessIsBetter` tells which direction is the better one.
+      function change(now, before, format, lessIsBetter, period) {
+        if (now === null || before === null) return `No pull requests to compare with in ${period}`;
+        const difference = format(Math.abs(now - before));
+        if (difference === format(0)) return `The same as in ${period}`;
+        const less = now < before;
+        return el(
+          "span",
+          { className: less === lessIsBetter ? "better" : "worse" },
+          `${less ? "▼" : "▲"} ${difference} ${less ? "less" : "more"} than in ${period}`,
+        );
+      }
+
+      const share = (part, whole) => (whole ? (100 * part) / whole : null);
+
+      // Returns the tiles of the team: the last weeks against the weeks
+      // before them, and the open pull requests that wait.
+      function teamTiles(reviews) {
+        const { latest, previous } = reviews.team;
+        const period = `the ${reviews.trendWeeks} weeks before`;
+        const points = (value) => `${Math.round(value)} points`;
+        const waiting = reviews.waiting;
+        return el(
+          "div",
+          { className: "tiles" },
+          tile(
+            "Average wait for the first approval",
+            formatHours(latest.firstApprovalAverageHours),
+            change(latest.firstApprovalAverageHours, previous.firstApprovalAverageHours, formatHours, true, period),
+          ),
+          tile(
+            "Approved within a day",
+            formatShare(latest.approvedWithin1Day, latest.approved),
+            change(
+              share(latest.approvedWithin1Day, latest.approved),
+              share(previous.approvedWithin1Day, previous.approved),
+              points,
+              false,
+              period,
+            ),
+          ),
+          tile(
+            "Approved after more than 3 days",
+            formatShare(latest.approvedAfter3Days, latest.approved),
+            change(
+              share(latest.approvedAfter3Days, latest.approved),
+              share(previous.approvedAfter3Days, previous.approved),
+              points,
+              true,
+              period,
+            ),
+          ),
+          tile(
+            "Waiting for a first review now",
+            String(waiting.pullRequests.length),
+            `open pull requests; ${waiting.older} more have waited over ${waiting.queueDays} days`,
+          ),
+        );
+      }
+
+      // Returns the tiles of one committer: all the weeks, next to the same
+      // number of the whole team.
+      function authorTiles(reviews, total) {
+        const team = reviews.team.total;
+        return el(
+          "div",
+          { className: "tiles" },
+          tile(
+            "Average wait for the first approval",
+            formatHours(total.firstApprovalAverageHours),
+            `All committers: ${formatHours(team.firstApprovalAverageHours)}`,
+          ),
+          tile(
+            "Approved within a day",
+            formatShare(total.approvedWithin1Day, total.approved),
+            `${total.approvedWithin1Day} of ${total.approved}. All committers: ` +
+              formatShare(team.approvedWithin1Day, team.approved),
+          ),
+          tile(
+            "Approved after more than 3 days",
+            formatShare(total.approvedAfter3Days, total.approved),
+            `${total.approvedAfter3Days} of ${total.approved}. All committers: ` +
+              formatShare(team.approvedAfter3Days, team.approved),
+          ),
+          tile(
+            "Merged pull requests",
+            String(total.merged),
+            `${total.approved} approved by a committer, ${total.exempt} by the policy only, ` +
+              `${total.unapproved} without an approval`,
+          ),
+        );
+      }
+
+      // Returns the two weekly charts of the team or of one committer, with
+      // the table of their numbers.
+      function weeklyCharts(reviews, weekly) {
+        return [
+          el("h3", null, "Wait for the first approval"),
+          el(
+            "p",
+            { className: "secondary" },
+            "From the time a pull request is ready for review to the first approval by another committer, " +
+              "for the pull requests that merged in each week. Nights and weekends count.",
+          ),
+          approvalChart(reviews, weekly),
+          el("h3", null, "Merged pull requests"),
+          mergedChart(reviews, weekly),
+          weeklyTable(reviews, weekly),
+        ];
+      }
+
+      // Returns the committers with how long their pull requests waited for
+      // the first approval over all the weeks, the longest wait first.
+      function authorTable(reviews) {
+        const authors = Object.entries(reviews.authors)
+          .map(([login, author]) => ({ name: committerLink(login), total: author.total }))
+          .sort((a, b) => (b.total.firstApprovalAverageHours || 0) - (a.total.firstApprovalAverageHours || 0));
+        const longest = Math.max(1, ...authors.map((author) => author.total.firstApprovalAverageHours || 0));
+        const row = ({ name, total }) => {
+          const hours = total.firstApprovalAverageHours;
+          const bar = el("span", { className: "wait" });
+          bar.style.width = `${(9 * (hours || 0)) / longest}rem`;
+          return el(
+            "tr",
+            null,
+            el("td", null, name),
+            el("td", { className: "count" }, bar, formatHours(hours)),
+            el("td", { className: "count" }, String(total.approved)),
+            el("td", { className: "count" }, formatShare(total.approvedWithin1Day, total.approved)),
+            el("td", { className: "count" }, formatShare(total.approvedAfter3Days, total.approved)),
+          );
+        };
+        return el(
+          "table",
+          null,
+          el(
+            "tr",
+            null,
+            el("th", null, "Author"),
+            el("th", null, "Average wait for the first approval"),
+            el("th", null, "Pull requests approved by a committer"),
+            el("th", null, "Approved within a day"),
+            el("th", null, "Approved after more than 3 days"),
+          ),
+          row({ name: "All committers", total: reviews.team.total }),
+          authors.map(row),
+        );
+      }
+
+      // Returns the open pull requests that wait for a first review, the
+      // longest wait first.
+      function waitingTable(progress) {
+        const waiting = progress.reviews.waiting;
+        const parts = [
+          el(
+            "p",
+            { className: "secondary" },
+            "Open pull requests of committers that are ready for review, and that no other committer has " +
+              "reviewed and the policy has not approved.",
+          ),
+        ];
+        if (waiting.pullRequests.length)
+          parts.push(
+            el(
+              "table",
+              null,
+              el("tr", null, el("th", null, "Pull request"), el("th", null, "Author"), el("th", null, "Ready for")),
+              waiting.pullRequests.map((entry) =>
+                el(
+                  "tr",
+                  null,
+                  el(
+                    "td",
+                    { style: "white-space: normal" },
+                    el("a", { href: `${progress.repository}/pull/${entry.number}` }, `#${entry.number}`),
+                    ` ${entry.title}`,
+                  ),
+                  el("td", null, committerLink(entry.author)),
+                  el("td", { className: "count" }, `${short(entry.days)} days`),
+                ),
+              ),
+            ),
+          );
+        parts.push(
+          el(
+            "p",
+            null,
+            `${waiting.older} more have been ready for over ${waiting.queueDays} days and are not listed.`,
+          ),
+        );
+        return parts;
+      }
+
+      // Returns the part of the first page about review times.
+      function teamReviews(progress) {
+        const reviews = progress.reviews;
+        const count = reviews.weeks.length;
+        return [
+          el("h2", null, "Review times"),
+          el(
+            "p",
+            null,
+            `How long the pull requests of committers wait for an approval, over the last ${count} weeks. ` +
+              `The tiles compare the last ${reviews.trendWeeks} whole weeks with the ${reviews.trendWeeks} before them. `,
+            el("a", { href: progress.rules + "#review-times" }, "How the numbers are defined"),
+            ".",
+          ),
+          teamTiles(reviews),
+          weeklyCharts(reviews, reviews.team.weekly),
+          el("h3", null, `By author, over the ${count} weeks`),
+          authorTable(reviews),
+          el("h3", null, "Waiting for a first review"),
+          waitingTable(progress),
+        ];
+      }
+
+      // Returns the part of a committer's page about the review times of the
+      // committer's own pull requests.
+      function authorReviews(progress, login) {
+        const reviews = progress.reviews;
+        const count = reviews.weeks.length;
+        // GitHub logins are not case sensitive.
+        const found = Object.keys(reviews.authors).find((name) => name.toLowerCase() === login.toLowerCase());
+        const heading = el("h2", null, "Review times of the pull requests of ", code(login));
+        if (!found) return [heading, el("p", null, `No pull request of this account merged in the last ${count} weeks.`)];
+        const author = reviews.authors[found];
+        return [
+          heading,
+          el(
+            "p",
+            null,
+            `How long the pull requests of this account waited for an approval, over the last ${count} weeks. `,
+            el("a", { href: progress.rules + "#review-times" }, "How the numbers are defined"),
+            ".",
+          ),
+          authorTiles(reviews, author.total),
+          weeklyCharts(reviews, author.weekly),
+        ];
+      }
 
       // Returns the sentences that say what a generalist is.
       function generalistRule(progress) {
@@ -171,8 +894,9 @@
       }
 
       // Renders the page of one committer. It has the same parts for everyone:
-      // the requirements of a generalist, then the commits in the components
-      // that list the account and in the ones that do not.
+      // the review times of the committer's pull requests, the requirements of
+      // a generalist, then the commits in the components that list the account
+      // and in the ones that do not.
       function committerPage(progress, committer) {
         const needed = progress.generalist.compilerComponents;
         const listed = committer.components.filter((component) => component.listed);
@@ -182,7 +906,8 @@
           .sort((a, b) => b.commits / b.needed - a.commits / a.needed || a.name.localeCompare(b.name));
         const parts = [
           el("p", null, el("a", { href: "#" }, "All committers")),
-          el("h1", null, "Review policy: progress of ", code(committer.login)),
+          el("h1", null, "Review policy: ", code(committer.login)),
+          progress.reviews ? authorReviews(progress, committer.login) : [],
           el("h2", null, "Generalist"),
           el(
             "p",
@@ -235,13 +960,16 @@
         return parts;
       }
 
-      // Renders the list of all committers, with how each stands against the
-      // requirements of a generalist.
+      // Renders the first page: the review times of the whole team, then the
+      // list of all committers with how each stands against the requirements
+      // of a generalist.
       function indexPage(progress) {
         const needed = progress.generalist.compilerComponents;
         const required = progress.committers.length ? progress.committers[0].requiredComponents : [];
         return [
-          el("h1", null, "Review policy: progress of the committers"),
+          el("h1", null, "Slang review policy"),
+          progress.reviews ? teamReviews(progress) : [],
+          el("h2", null, "Progress of the committers"),
           el(
             "p",
             null,
@@ -269,7 +997,7 @@
               el(
                 "tr",
                 null,
-                el("td", null, el("a", { href: "#" + encodeURIComponent(committer.login) }, code(committer.login))),
+                el("td", null, committerLink(committer.login)),
                 el("td", { className: committer.generalist ? "met" : "" }, committer.generalist ? "yes" : "no"),
                 barCell(committer.compilerComponents, needed, `${committer.compilerComponents} of ${needed}`),
                 committer.requiredComponents.map((component) => el("td", null, component.listed ? "yes" : "no")),
@@ -284,6 +1012,9 @@
         ];
       }
 
+      // Renders the page that the address names. The parts of a page nest, a
+      // section in a page and a chart with its legend in a section, so they
+      // are flattened here.
       function render(progress) {
         // GitHub logins are not case sensitive.
         const login = decodeURIComponent(location.hash.slice(1));
@@ -293,12 +1024,10 @@
         else if (login)
           parts = [
             el("p", null, el("a", { href: "#" }, "All committers")),
-            el("p", null, code(login), " is not a committer, so it has no progress to show."),
+            el("p", null, code(login), " is not a committer, so it has no page."),
           ];
-        document.title = committer
-          ? `Slang review policy: progress of ${committer.login}`
-          : "Slang review policy: progress";
-        document.getElementById("page").replaceChildren(...parts);
+        document.title = committer ? `Slang review policy: ${committer.login}` : "Slang review policy";
+        document.getElementById("page").replaceChildren(...parts.flat(Infinity));
         document
           .getElementById("footer")
           .replaceChildren(
@@ -321,7 +1050,7 @@
           window.addEventListener("hashchange", () => render(progress));
         })
         .catch((error) => {
-          document.getElementById("page").replaceChildren(el("p", null, `The progress could not be loaded: ${error.message}`));
+          document.getElementById("page").replaceChildren(el("p", null, `The data could not be loaded: ${error.message}`));
         });
     </script>
   </body>
