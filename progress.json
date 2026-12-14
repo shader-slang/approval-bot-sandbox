@@ -1,0 +1,3792 @@
+{
+  "updated": "2026-12-14",
+  "commit": "a1a045dad",
+  "rules": "https://github.com/shader-slang/slang/blob/master/.github/workflows/check-review-policy.md",
+  "generalist": {
+    "compilerComponents": 8,
+    "notQualifiedFor": [
+      ".github"
+    ],
+    "onlyGeneralists": [
+      "source/slang/emission"
+    ]
+  },
+  "committers": [
+    {
+      "login": "csyonghe",
+      "generalist": true,
+      "compilerComponents": 17,
+      "requiredComponents": [
+        {
+          "name": "source/slang/semantic-checking",
+          "listed": true
+        }
+      ],
+      "components": [
+        {
+          "name": "(root)",
+          "compiler": false,
+          "commits": 117,
+          "needed": 20,
+          "listed": true
+        },
+        {
+          "name": ".claude",
+          "compiler": false,
+          "commits": 2,
+          "needed": 20,
+          "listed": false
+        },
+        {
+          "name": ".github",
+          "compiler": false,
+          "commits": 89,
+          "needed": 20,
+          "listed": true
+        },
+        {
+          "name": "LICENSES",
+          "compiler": false,
+          "commits": 1,
+          "needed": 20,
+          "listed": false
+        },
+        {
+          "name": "cmake",
+          "compiler": false,
+          "commits": 4,
+          "needed": 20,
+          "listed": false
+        },
+        {
+          "name": "docs",
+          "compiler": false,
+          "commits": 236,
+          "needed": 20,
+          "listed": true
+        },
+        {
+          "name": "examples",
+          "compiler": false,
+          "commits": 54,
+          "needed": 20,
+          "listed": true
+        },
+        {
+          "name": "external",
+          "compiler": false,
+          "commits": 25,
+          "needed": 20,
+          "listed": true
+        },
+        {
+          "name": "extras",
+          "compiler": false,
+          "commits": 8,
+          "needed": 20,
+          "listed": false
+        },
+        {
+          "name": "include",
+          "compiler": false,
+          "commits": 164,
+          "needed": 20,
+          "listed": true
+        },
+        {
+          "name": "prelude",
+          "compiler": false,
+          "commits": 44,
+          "needed": 20,
+          "listed": true
+        },
+        {
+          "name": "source/compiler-core",
+          "compiler": false,
+          "commits": 66,
+          "needed": 20,
+          "listed": true
+        },
+        {
+          "name": "source/core",
+          "compiler": false,
+          "commits": 90,
+          "needed": 20,
+          "listed": true
+        },
+        {
+          "name": "source/slang",
+          "compiler": true,
+          "commits": 705,
+          "needed": 50,
+          "listed": true
+        },
+        {
+          "name": "source/slang-core-module",
+          "compiler": false,
+          "commits": 1,
+          "needed": 20,
+          "listed": false
+        },
+        {
+          "name": "source/slang-glsl-module",
+          "compiler": false,
+          "commits": 2,
+          "needed": 20,
+          "listed": false
+        },
+        {
+          "name": "source/slang-glslang",
+          "compiler": false,
+          "commits": 10,
+          "needed": 20,
+          "listed": false
+        },
+        {
+          "name": "source/slang-record-replay",
+          "compiler": false,
+          "commits": 9,
+          "needed": 20,
+          "listed": false
+        },
+        {
+          "name": "source/slang-rt",
+          "compiler": false,
+          "commits": 4,
+          "needed": 20,
+          "listed": false
+        },
+        {
+          "name": "source/slang-unattended-error-reporting",
+          "compiler": false,
+          "commits": 1,
+          "needed": 20,
+          "listed": false
+        },
+        {
+          "name": "source/slang-wasm",
+          "compiler": false,
+          "commits": 7,
+          "needed": 20,
+          "listed": false
+        },
+        {
+          "name": "source/slang/ast",
+          "compiler": true,
+          "commits": 286,
+          "needed": 20,
+          "listed": true
+        },
+        {
+          "name": "source/slang/emission",
+          "compiler": true,
+          "commits": 276,
+          "needed": 20,
+          "listed": true
+        },
+        {
+          "name": "source/slang/ir",
+          "compiler": true,
+          "commits": 340,
+          "needed": 20,
+          "listed": true
+        },
+        {
+          "name": "source/slang/ir-passes",
+          "compiler": true,
+          "commits": 128,
+          "needed": 20,
+          "listed": true
+        },
+        {
+          "name": "source/slang/ir-passes/autodiff",
+          "compiler": true,
+          "commits": 138,
+          "needed": 20,
+          "listed": true
+        },
+        {
+          "name": "source/slang/ir-passes/backend-legalization",
+          "compiler": true,
+          "commits": 153,
+          "needed": 20,
+          "listed": true
+        },
+        {
+          "name": "source/slang/ir-passes/cpu",
+          "compiler": true,
+          "commits": 29,
+          "needed": 20,
+          "listed": true
+        },
+        {
+          "name": "source/slang/ir-passes/dynamic-dispatch",
+          "compiler": true,
+          "commits": 28,
+          "needed": 20,
+          "listed": true
+        },
+        {
+          "name": "source/slang/ir-passes/optimization",
+          "compiler": true,
+          "commits": 136,
+          "needed": 20,
+          "listed": true
+        },
+        {
+          "name": "source/slang/ir-passes/specialization",
+          "compiler": true,
+          "commits": 92,
+          "needed": 20,
+          "listed": true
+        },
+        {
+          "name": "source/slang/ir-passes/type-legalization",
+          "compiler": true,
+          "commits": 120,
+          "needed": 20,
+          "listed": true
+        },
+        {
+          "name": "source/slang/language-server",
+          "compiler": false,
+          "commits": 96,
+          "needed": 20,
+          "listed": true
+        },
+        {
+          "name": "source/slang/layout-and-binding",
+          "compiler": true,
+          "commits": 92,
+          "needed": 20,
+          "listed": true
+        },
+        {
+          "name": "source/slang/lower-to-ir",
+          "compiler": true,
+          "commits": 271,
+          "needed": 20,
+          "listed": true
+        },
+        {
+          "name": "source/slang/parser",
+          "compiler": true,
+          "commits": 152,
+          "needed": 20,
+          "listed": true
+        },
+        {
+          "name": "source/slang/preprocessor",
+          "compiler": true,
+          "commits": 9,
+          "needed": 20,
+          "listed": false
+        },
+        {
+          "name": "source/slang/semantic-checking",
+          "compiler": true,
+          "commits": 382,
+          "needed": 50,
+          "listed": true
+        },
+        {
+          "name": "source/slang/serialization",
+          "compiler": true,
+          "commits": 24,
+          "needed": 20,
+          "listed": true
+        },
+        {
+          "name": "source/slangc",
+          "compiler": false,
+          "commits": 10,
+          "needed": 20,
+          "listed": false
+        },
+        {
+          "name": "source/standard-modules",
+          "compiler": false,
+          "commits": 3,
+          "needed": 20,
+          "listed": false
+        },
+        {
+          "name": "tests",
+          "compiler": false,
+          "commits": 778,
+          "needed": 20,
+          "listed": true
+        },
+        {
+          "name": "tools",
+          "compiler": false,
+          "commits": 5,
+          "needed": 20,
+          "listed": false
+        },
+        {
+          "name": "tools/gfx",
+          "compiler": false,
+          "commits": 157,
+          "needed": 20,
+          "listed": true
+        },
+        {
+          "name": "tools/gfx-unit-test",
+          "compiler": false,
+          "commits": 42,
+          "needed": 20,
+          "listed": true
+        },
+        {
+          "name": "tools/platform",
+          "compiler": false,
+          "commits": 25,
+          "needed": 20,
+          "listed": true
+        },
+        {
+          "name": "tools/render-test",
+          "compiler": false,
+          "commits": 84,
+          "needed": 20,
+          "listed": true
+        },
+        {
+          "name": "tools/slang-capability-generator",
+          "compiler": false,
+          "commits": 3,
+          "needed": 20,
+          "listed": false
+        },
+        {
+          "name": "tools/slang-cpp-parser",
+          "compiler": false,
+          "commits": 1,
+          "needed": 20,
+          "listed": false
+        },
+        {
+          "name": "tools/slang-embed",
+          "compiler": false,
+          "commits": 3,
+          "needed": 20,
+          "listed": false
+        },
+        {
+          "name": "tools/slang-fiddle",
+          "compiler": false,
+          "commits": 1,
+          "needed": 20,
+          "listed": false
+        },
+        {
+          "name": "tools/slang-generate",
+          "compiler": false,
+          "commits": 5,
+          "needed": 20,
+          "listed": false
+        },
+        {
+          "name": "tools/slang-lookup-generator",
+          "compiler": false,
+          "commits": 3,
+          "needed": 20,
+          "listed": false
+        },
+        {
+          "name": "tools/slang-reflection-test",
+          "compiler": false,
+          "commits": 5,
+          "needed": 20,
+          "listed": false
+        },
+        {
+          "name": "tools/slang-spirv-embed-generator",
+          "compiler": false,
+          "commits": 2,
+          "needed": 20,
+          "listed": false
+        },
+        {
+          "name": "tools/slang-static-unit-test",
+          "compiler": false,
+          "commits": 3,
+          "needed": 20,
+          "listed": false
+        },
+        {
+          "name": "tools/slang-test",
+          "compiler": false,
+          "commits": 60,
+          "needed": 20,
+          "listed": true
+        },
+        {
+          "name": "tools/slang-unit-test",
+          "compiler": false,
+          "commits": 57,
+          "needed": 20,
+          "listed": true
+        },
+        {
+          "name": "tools/slangd",
+          "compiler": false,
+          "commits": 5,
+          "needed": 20,
+          "listed": false
+        },
+        {
+          "name": "tools/slangi",
+          "compiler": false,
+          "commits": 1,
+          "needed": 20,
+          "listed": false
+        },
+        {
+          "name": "tools/spvdb",
+          "compiler": false,
+          "commits": 1,
+          "needed": 20,
+          "listed": false
+        },
+        {
+          "name": "tools/test-server",
+          "compiler": false,
+          "commits": 4,
+          "needed": 20,
+          "listed": false
+        },
+        {
+          "name": "tools/unit-test",
+          "compiler": false,
+          "commits": 4,
+          "needed": 20,
+          "listed": false
+        },
+        {
+          "name": "tools/vk-pipeline-create",
+          "compiler": false,
+          "commits": 1,
+          "needed": 20,
+          "listed": false
+        }
+      ]
+    },
+    {
+      "login": "davli-nv",
+      "generalist": false,
+      "compilerComponents": 0,
+      "requiredComponents": [
+        {
+          "name": "source/slang/semantic-checking",
+          "listed": false
+        }
+      ],
+      "components": [
+        {
+          "name": "docs",
+          "compiler": false,
+          "commits": 3,
+          "needed": 20,
+          "listed": false
+        },
+        {
+          "name": "source/slang",
+          "compiler": true,
+          "commits": 5,
+          "needed": 50,
+          "listed": false
+        },
+        {
+          "name": "source/slang/emission",
+          "compiler": true,
+          "commits": 5,
+          "needed": 20,
+          "listed": false
+        },
+        {
+          "name": "source/slang/ir-passes/backend-legalization",
+          "compiler": true,
+          "commits": 4,
+          "needed": 20,
+          "listed": false
+        },
+        {
+          "name": "source/slang/layout-and-binding",
+          "compiler": true,
+          "commits": 1,
+          "needed": 20,
+          "listed": false
+        },
+        {
+          "name": "tests",
+          "compiler": false,
+          "commits": 6,
+          "needed": 20,
+          "listed": false
+        }
+      ]
+    },
+    {
+      "login": "Devon7925",
+      "generalist": false,
+      "compilerComponents": 0,
+      "requiredComponents": [
+        {
+          "name": "source/slang/semantic-checking",
+          "listed": false
+        }
+      ],
+      "components": [
+        {
+          "name": "include",
+          "compiler": false,
+          "commits": 1,
+          "needed": 20,
+          "listed": false
+        },
+        {
+          "name": "source/slang",
+          "compiler": true,
+          "commits": 3,
+          "needed": 50,
+          "listed": false
+        },
+        {
+          "name": "source/slang/emission",
+          "compiler": true,
+          "commits": 2,
+          "needed": 20,
+          "listed": false
+        },
+        {
+          "name": "tests",
+          "compiler": false,
+          "commits": 3,
+          "needed": 20,
+          "listed": false
+        }
+      ]
+    },
+    {
+      "login": "dshreiner-nv",
+      "generalist": false,
+      "compilerComponents": 0,
+      "requiredComponents": [
+        {
+          "name": "source/slang/semantic-checking",
+          "listed": false
+        }
+      ],
+      "components": []
+    },
+    {
+      "login": "expipiplus1",
+      "generalist": true,
+      "compilerComponents": 8,
+      "requiredComponents": [
+        {
+          "name": "source/slang/semantic-checking",
+          "listed": true
+        }
+      ],
+      "components": [
+        {
+          "name": "(root)",
+          "compiler": false,
+          "commits": 68,
+          "needed": 20,
+          "listed": true
+        },
+        {
+          "name": ".github",
+          "compiler": false,
+          "commits": 41,
+          "needed": 20,
+          "listed": true
+        },
+        {
+          "name": "cmake",
+          "compiler": false,
+          "commits": 29,
+          "needed": 20,
+          "listed": true
+        },
+        {
+          "name": "docs",
+          "compiler": false,
+          "commits": 53,
+          "needed": 20,
+          "listed": true
+        },
+        {
+          "name": "examples",
+          "compiler": false,
+          "commits": 5,
+          "needed": 20,
+          "listed": false
+        },
+        {
+          "name": "external",
+          "compiler": false,
+          "commits": 28,
+          "needed": 20,
+          "listed": true
+        },
+        {
+          "name": "extras",
+          "compiler": false,
+          "commits": 10,
+          "needed": 20,
+          "listed": false
+        },
+        {
+          "name": "include",
+          "compiler": false,
+          "commits": 34,
+          "needed": 20,
+          "listed": true
+        },
+        {
+          "name": "prelude",
+          "compiler": false,
+          "commits": 7,
+          "needed": 20,
+          "listed": false
+        },
+        {
+          "name": "source/compiler-core",
+          "compiler": false,
+          "commits": 49,
+          "needed": 20,
+          "listed": true
+        },
+        {
+          "name": "source/core",
+          "compiler": false,
+          "commits": 45,
+          "needed": 20,
+          "listed": true
+        },
+        {
+          "name": "source/slang",
+          "compiler": true,
+          "commits": 135,
+          "needed": 50,
+          "listed": true
+        },
+        {
+          "name": "source/slang-core-module",
+          "compiler": false,
+          "commits": 7,
+          "needed": 20,
+          "listed": false
+        },
+        {
+          "name": "source/slang-glsl-module",
+          "compiler": false,
+          "commits": 3,
+          "needed": 20,
+          "listed": false
+        },
+        {
+          "name": "source/slang-glslang",
+          "compiler": false,
+          "commits": 11,
+          "needed": 20,
+          "listed": false
+        },
+        {
+          "name": "source/slang-llvm",
+          "compiler": false,
+          "commits": 4,
+          "needed": 20,
+          "listed": false
+        },
+        {
+          "name": "source/slang-record-replay",
+          "compiler": false,
+          "commits": 3,
+          "needed": 20,
+          "listed": false
+        },
+        {
+          "name": "source/slang-rt",
+          "compiler": false,
+          "commits": 4,
+          "needed": 20,
+          "listed": false
+        },
+        {
+          "name": "source/slang-wasm",
+          "compiler": false,
+          "commits": 2,
+          "needed": 20,
+          "listed": false
+        },
+        {
+          "name": "source/slang/ast",
+          "compiler": true,
+          "commits": 32,
+          "needed": 20,
+          "listed": true
+        },
+        {
+          "name": "source/slang/diagnostics",
+          "compiler": true,
+          "commits": 1,
+          "needed": 20,
+          "listed": false
+        },
+        {
+          "name": "source/slang/emission",
+          "compiler": true,
+          "commits": 37,
+          "needed": 20,
+          "listed": true
+        },
+        {
+          "name": "source/slang/ir",
+          "compiler": true,
+          "commits": 48,
+          "needed": 20,
+          "listed": true
+        },
+        {
+          "name": "source/slang/ir-passes",
+          "compiler": true,
+          "commits": 25,
+          "needed": 20,
+          "listed": true
+        },
+        {
+          "name": "source/slang/ir-passes/autodiff",
+          "compiler": true,
+          "commits": 14,
+          "needed": 20,
+          "listed": false
+        },
+        {
+          "name": "source/slang/ir-passes/backend-legalization",
+          "compiler": true,
+          "commits": 33,
+          "needed": 20,
+          "listed": true
+        },
+        {
+          "name": "source/slang/ir-passes/cpu",
+          "compiler": true,
+          "commits": 3,
+          "needed": 20,
+          "listed": false
+        },
+        {
+          "name": "source/slang/ir-passes/dynamic-dispatch",
+          "compiler": true,
+          "commits": 5,
+          "needed": 20,
+          "listed": false
+        },
+        {
+          "name": "source/slang/ir-passes/optimization",
+          "compiler": true,
+          "commits": 13,
+          "needed": 20,
+          "listed": false
+        },
+        {
+          "name": "source/slang/ir-passes/specialization",
+          "compiler": true,
+          "commits": 11,
+          "needed": 20,
+          "listed": false
+        },
+        {
+          "name": "source/slang/ir-passes/type-legalization",
+          "compiler": true,
+          "commits": 14,
+          "needed": 20,
+          "listed": false
+        },
+        {
+          "name": "source/slang/language-server",
+          "compiler": false,
+          "commits": 8,
+          "needed": 20,
+          "listed": false
+        },
+        {
+          "name": "source/slang/layout-and-binding",
+          "compiler": true,
+          "commits": 15,
+          "needed": 20,
+          "listed": false
+        },
+        {
+          "name": "source/slang/lower-to-ir",
+          "compiler": true,
+          "commits": 28,
+          "needed": 20,
+          "listed": true
+        },
+        {
+          "name": "source/slang/parser",
+          "compiler": true,
+          "commits": 19,
+          "needed": 20,
+          "listed": false
+        },
+        {
+          "name": "source/slang/preprocessor",
+          "compiler": true,
+          "commits": 4,
+          "needed": 20,
+          "listed": false
+        },
+        {
+          "name": "source/slang/semantic-checking",
+          "compiler": true,
+          "commits": 56,
+          "needed": 50,
+          "listed": true
+        },
+        {
+          "name": "source/slang/serialization",
+          "compiler": true,
+          "commits": 12,
+          "needed": 20,
+          "listed": false
+        },
+        {
+          "name": "source/slangc",
+          "compiler": false,
+          "commits": 4,
+          "needed": 20,
+          "listed": false
+        },
+        {
+          "name": "tests",
+          "compiler": false,
+          "commits": 140,
+          "needed": 20,
+          "listed": true
+        },
+        {
+          "name": "tools",
+          "compiler": false,
+          "commits": 7,
+          "needed": 20,
+          "listed": false
+        },
+        {
+          "name": "tools/benchmark",
+          "compiler": false,
+          "commits": 1,
+          "needed": 20,
+          "listed": false
+        },
+        {
+          "name": "tools/gfx",
+          "compiler": false,
+          "commits": 29,
+          "needed": 20,
+          "listed": true
+        },
+        {
+          "name": "tools/gfx-unit-test",
+          "compiler": false,
+          "commits": 12,
+          "needed": 20,
+          "listed": false
+        },
+        {
+          "name": "tools/platform",
+          "compiler": false,
+          "commits": 3,
+          "needed": 20,
+          "listed": false
+        },
+        {
+          "name": "tools/render-test",
+          "compiler": false,
+          "commits": 13,
+          "needed": 20,
+          "listed": false
+        },
+        {
+          "name": "tools/slang-cpp-parser",
+          "compiler": false,
+          "commits": 1,
+          "needed": 20,
+          "listed": false
+        },
+        {
+          "name": "tools/slang-embed",
+          "compiler": false,
+          "commits": 2,
+          "needed": 20,
+          "listed": false
+        },
+        {
+          "name": "tools/slang-fiddle",
+          "compiler": false,
+          "commits": 2,
+          "needed": 20,
+          "listed": false
+        },
+        {
+          "name": "tools/slang-generate",
+          "compiler": false,
+          "commits": 2,
+          "needed": 20,
+          "listed": false
+        },
+        {
+          "name": "tools/slang-lookup-generator",
+          "compiler": false,
+          "commits": 4,
+          "needed": 20,
+          "listed": false
+        },
+        {
+          "name": "tools/slang-profile",
+          "compiler": false,
+          "commits": 1,
+          "needed": 20,
+          "listed": false
+        },
+        {
+          "name": "tools/slang-reflection-test",
+          "compiler": false,
+          "commits": 1,
+          "needed": 20,
+          "listed": false
+        },
+        {
+          "name": "tools/slang-spirv-embed-generator",
+          "compiler": false,
+          "commits": 3,
+          "needed": 20,
+          "listed": false
+        },
+        {
+          "name": "tools/slang-test",
+          "compiler": false,
+          "commits": 27,
+          "needed": 20,
+          "listed": true
+        },
+        {
+          "name": "tools/slang-unit-test",
+          "compiler": false,
+          "commits": 8,
+          "needed": 20,
+          "listed": false
+        },
+        {
+          "name": "tools/test-process",
+          "compiler": false,
+          "commits": 1,
+          "needed": 20,
+          "listed": false
+        },
+        {
+          "name": "tools/test-server",
+          "compiler": false,
+          "commits": 7,
+          "needed": 20,
+          "listed": false
+        },
+        {
+          "name": "tools/unit-test",
+          "compiler": false,
+          "commits": 2,
+          "needed": 20,
+          "listed": false
+        }
+      ]
+    },
+    {
+      "login": "fairywreath",
+      "generalist": false,
+      "compilerComponents": 1,
+      "requiredComponents": [
+        {
+          "name": "source/slang/semantic-checking",
+          "listed": false
+        }
+      ],
+      "components": [
+        {
+          "name": "docs",
+          "compiler": false,
+          "commits": 12,
+          "needed": 20,
+          "listed": false
+        },
+        {
+          "name": "include",
+          "compiler": false,
+          "commits": 1,
+          "needed": 20,
+          "listed": false
+        },
+        {
+          "name": "source/compiler-core",
+          "compiler": false,
+          "commits": 1,
+          "needed": 20,
+          "listed": false
+        },
+        {
+          "name": "source/core",
+          "compiler": false,
+          "commits": 1,
+          "needed": 20,
+          "listed": false
+        },
+        {
+          "name": "source/slang",
+          "compiler": true,
+          "commits": 40,
+          "needed": 50,
+          "listed": false
+        },
+        {
+          "name": "source/slang-core-module",
+          "compiler": false,
+          "commits": 2,
+          "needed": 20,
+          "listed": false
+        },
+        {
+          "name": "source/slang/ast",
+          "compiler": true,
+          "commits": 6,
+          "needed": 20,
+          "listed": false
+        },
+        {
+          "name": "source/slang/emission",
+          "compiler": true,
+          "commits": 21,
+          "needed": 20,
+          "listed": true
+        },
+        {
+          "name": "source/slang/ir",
+          "compiler": true,
+          "commits": 14,
+          "needed": 20,
+          "listed": false
+        },
+        {
+          "name": "source/slang/ir-passes",
+          "compiler": true,
+          "commits": 2,
+          "needed": 20,
+          "listed": false
+        },
+        {
+          "name": "source/slang/ir-passes/backend-legalization",
+          "compiler": true,
+          "commits": 13,
+          "needed": 20,
+          "listed": false
+        },
+        {
+          "name": "source/slang/ir-passes/dynamic-dispatch",
+          "compiler": true,
+          "commits": 2,
+          "needed": 20,
+          "listed": false
+        },
+        {
+          "name": "source/slang/ir-passes/optimization",
+          "compiler": true,
+          "commits": 2,
+          "needed": 20,
+          "listed": false
+        },
+        {
+          "name": "source/slang/ir-passes/type-legalization",
+          "compiler": true,
+          "commits": 4,
+          "needed": 20,
+          "listed": false
+        },
+        {
+          "name": "source/slang/language-server",
+          "compiler": false,
+          "commits": 1,
+          "needed": 20,
+          "listed": false
+        },
+        {
+          "name": "source/slang/layout-and-binding",
+          "compiler": true,
+          "commits": 4,
+          "needed": 20,
+          "listed": false
+        },
+        {
+          "name": "source/slang/lower-to-ir",
+          "compiler": true,
+          "commits": 9,
+          "needed": 20,
+          "listed": false
+        },
+        {
+          "name": "source/slang/parser",
+          "compiler": true,
+          "commits": 4,
+          "needed": 20,
+          "listed": false
+        },
+        {
+          "name": "source/slang/semantic-checking",
+          "compiler": true,
+          "commits": 9,
+          "needed": 50,
+          "listed": false
+        },
+        {
+          "name": "tests",
+          "compiler": false,
+          "commits": 54,
+          "needed": 20,
+          "listed": true
+        }
+      ]
+    },
+    {
+      "login": "fknfilewalker",
+      "generalist": false,
+      "compilerComponents": 0,
+      "requiredComponents": [
+        {
+          "name": "source/slang/semantic-checking",
+          "listed": false
+        }
+      ],
+      "components": [
+        {
+          "name": "(root)",
+          "compiler": false,
+          "commits": 2,
+          "needed": 20,
+          "listed": false
+        },
+        {
+          "name": "cmake",
+          "compiler": false,
+          "commits": 1,
+          "needed": 20,
+          "listed": false
+        },
+        {
+          "name": "docs",
+          "compiler": false,
+          "commits": 3,
+          "needed": 20,
+          "listed": false
+        },
+        {
+          "name": "examples",
+          "compiler": false,
+          "commits": 1,
+          "needed": 20,
+          "listed": false
+        },
+        {
+          "name": "external",
+          "compiler": false,
+          "commits": 1,
+          "needed": 20,
+          "listed": false
+        },
+        {
+          "name": "include",
+          "compiler": false,
+          "commits": 1,
+          "needed": 20,
+          "listed": false
+        },
+        {
+          "name": "source/compiler-core",
+          "compiler": false,
+          "commits": 1,
+          "needed": 20,
+          "listed": false
+        },
+        {
+          "name": "source/slang",
+          "compiler": true,
+          "commits": 5,
+          "needed": 50,
+          "listed": false
+        },
+        {
+          "name": "source/slang-record-replay",
+          "compiler": false,
+          "commits": 1,
+          "needed": 20,
+          "listed": false
+        },
+        {
+          "name": "source/slang/ast",
+          "compiler": true,
+          "commits": 1,
+          "needed": 20,
+          "listed": false
+        },
+        {
+          "name": "source/slang/emission",
+          "compiler": true,
+          "commits": 3,
+          "needed": 20,
+          "listed": false
+        },
+        {
+          "name": "source/slang/ir",
+          "compiler": true,
+          "commits": 4,
+          "needed": 20,
+          "listed": false
+        },
+        {
+          "name": "source/slang/ir-passes",
+          "compiler": true,
+          "commits": 1,
+          "needed": 20,
+          "listed": false
+        },
+        {
+          "name": "source/slang/ir-passes/autodiff",
+          "compiler": true,
+          "commits": 3,
+          "needed": 20,
+          "listed": false
+        },
+        {
+          "name": "source/slang/ir-passes/backend-legalization",
+          "compiler": true,
+          "commits": 2,
+          "needed": 20,
+          "listed": false
+        },
+        {
+          "name": "source/slang/ir-passes/dynamic-dispatch",
+          "compiler": true,
+          "commits": 7,
+          "needed": 20,
+          "listed": false
+        },
+        {
+          "name": "source/slang/ir-passes/type-legalization",
+          "compiler": true,
+          "commits": 2,
+          "needed": 20,
+          "listed": false
+        },
+        {
+          "name": "source/slang/layout-and-binding",
+          "compiler": true,
+          "commits": 1,
+          "needed": 20,
+          "listed": false
+        },
+        {
+          "name": "source/slang/parser",
+          "compiler": true,
+          "commits": 1,
+          "needed": 20,
+          "listed": false
+        },
+        {
+          "name": "source/slang/semantic-checking",
+          "compiler": true,
+          "commits": 3,
+          "needed": 50,
+          "listed": false
+        },
+        {
+          "name": "tests",
+          "compiler": false,
+          "commits": 14,
+          "needed": 20,
+          "listed": false
+        },
+        {
+          "name": "tools/slang-static-unit-test",
+          "compiler": false,
+          "commits": 1,
+          "needed": 20,
+          "listed": false
+        },
+        {
+          "name": "tools/slang-unit-test",
+          "compiler": false,
+          "commits": 2,
+          "needed": 20,
+          "listed": false
+        }
+      ]
+    },
+    {
+      "login": "jkwak-work",
+      "generalist": false,
+      "compilerComponents": 5,
+      "requiredComponents": [
+        {
+          "name": "source/slang/semantic-checking",
+          "listed": false
+        }
+      ],
+      "components": [
+        {
+          "name": "(root)",
+          "compiler": false,
+          "commits": 79,
+          "needed": 20,
+          "listed": true
+        },
+        {
+          "name": ".claude",
+          "compiler": false,
+          "commits": 4,
+          "needed": 20,
+          "listed": false
+        },
+        {
+          "name": ".github",
+          "compiler": false,
+          "commits": 129,
+          "needed": 20,
+          "listed": true
+        },
+        {
+          "name": "cmake",
+          "compiler": false,
+          "commits": 30,
+          "needed": 20,
+          "listed": true
+        },
+        {
+          "name": "docker",
+          "compiler": false,
+          "commits": 2,
+          "needed": 20,
+          "listed": false
+        },
+        {
+          "name": "docs",
+          "compiler": false,
+          "commits": 90,
+          "needed": 20,
+          "listed": true
+        },
+        {
+          "name": "examples",
+          "compiler": false,
+          "commits": 15,
+          "needed": 20,
+          "listed": false
+        },
+        {
+          "name": "external",
+          "compiler": false,
+          "commits": 38,
+          "needed": 20,
+          "listed": true
+        },
+        {
+          "name": "extras",
+          "compiler": false,
+          "commits": 40,
+          "needed": 20,
+          "listed": true
+        },
+        {
+          "name": "include",
+          "compiler": false,
+          "commits": 15,
+          "needed": 20,
+          "listed": false
+        },
+        {
+          "name": "prelude",
+          "compiler": false,
+          "commits": 5,
+          "needed": 20,
+          "listed": false
+        },
+        {
+          "name": "source/compiler-core",
+          "compiler": false,
+          "commits": 20,
+          "needed": 20,
+          "listed": true
+        },
+        {
+          "name": "source/core",
+          "compiler": false,
+          "commits": 38,
+          "needed": 20,
+          "listed": true
+        },
+        {
+          "name": "source/slang",
+          "compiler": true,
+          "commits": 162,
+          "needed": 50,
+          "listed": true
+        },
+        {
+          "name": "source/slang-core-module",
+          "compiler": false,
+          "commits": 11,
+          "needed": 20,
+          "listed": false
+        },
+        {
+          "name": "source/slang-glsl-module",
+          "compiler": false,
+          "commits": 1,
+          "needed": 20,
+          "listed": false
+        },
+        {
+          "name": "source/slang-glslang",
+          "compiler": false,
+          "commits": 10,
+          "needed": 20,
+          "listed": false
+        },
+        {
+          "name": "source/slang-llvm",
+          "compiler": false,
+          "commits": 5,
+          "needed": 20,
+          "listed": false
+        },
+        {
+          "name": "source/slang-record-replay",
+          "compiler": false,
+          "commits": 8,
+          "needed": 20,
+          "listed": false
+        },
+        {
+          "name": "source/slang-rt",
+          "compiler": false,
+          "commits": 1,
+          "needed": 20,
+          "listed": false
+        },
+        {
+          "name": "source/slang/ast",
+          "compiler": true,
+          "commits": 11,
+          "needed": 20,
+          "listed": false
+        },
+        {
+          "name": "source/slang/emission",
+          "compiler": true,
+          "commits": 74,
+          "needed": 20,
+          "listed": true
+        },
+        {
+          "name": "source/slang/ir",
+          "compiler": true,
+          "commits": 26,
+          "needed": 20,
+          "listed": true
+        },
+        {
+          "name": "source/slang/ir-passes",
+          "compiler": true,
+          "commits": 23,
+          "needed": 20,
+          "listed": true
+        },
+        {
+          "name": "source/slang/ir-passes/autodiff",
+          "compiler": true,
+          "commits": 10,
+          "needed": 20,
+          "listed": false
+        },
+        {
+          "name": "source/slang/ir-passes/backend-legalization",
+          "compiler": true,
+          "commits": 32,
+          "needed": 20,
+          "listed": true
+        },
+        {
+          "name": "source/slang/ir-passes/cpu",
+          "compiler": true,
+          "commits": 2,
+          "needed": 20,
+          "listed": false
+        },
+        {
+          "name": "source/slang/ir-passes/dynamic-dispatch",
+          "compiler": true,
+          "commits": 2,
+          "needed": 20,
+          "listed": false
+        },
+        {
+          "name": "source/slang/ir-passes/optimization",
+          "compiler": true,
+          "commits": 15,
+          "needed": 20,
+          "listed": false
+        },
+        {
+          "name": "source/slang/ir-passes/specialization",
+          "compiler": true,
+          "commits": 6,
+          "needed": 20,
+          "listed": false
+        },
+        {
+          "name": "source/slang/ir-passes/type-legalization",
+          "compiler": true,
+          "commits": 14,
+          "needed": 20,
+          "listed": false
+        },
+        {
+          "name": "source/slang/language-server",
+          "compiler": false,
+          "commits": 4,
+          "needed": 20,
+          "listed": false
+        },
+        {
+          "name": "source/slang/layout-and-binding",
+          "compiler": true,
+          "commits": 7,
+          "needed": 20,
+          "listed": false
+        },
+        {
+          "name": "source/slang/lower-to-ir",
+          "compiler": true,
+          "commits": 14,
+          "needed": 20,
+          "listed": false
+        },
+        {
+          "name": "source/slang/parser",
+          "compiler": true,
+          "commits": 6,
+          "needed": 20,
+          "listed": false
+        },
+        {
+          "name": "source/slang/preprocessor",
+          "compiler": true,
+          "commits": 2,
+          "needed": 20,
+          "listed": false
+        },
+        {
+          "name": "source/slang/semantic-checking",
+          "compiler": true,
+          "commits": 23,
+          "needed": 50,
+          "listed": false
+        },
+        {
+          "name": "source/slang/serialization",
+          "compiler": true,
+          "commits": 9,
+          "needed": 20,
+          "listed": false
+        },
+        {
+          "name": "source/slangc",
+          "compiler": false,
+          "commits": 14,
+          "needed": 20,
+          "listed": false
+        },
+        {
+          "name": "source/standard-modules",
+          "compiler": false,
+          "commits": 10,
+          "needed": 20,
+          "listed": false
+        },
+        {
+          "name": "tests",
+          "compiler": false,
+          "commits": 264,
+          "needed": 20,
+          "listed": true
+        },
+        {
+          "name": "tools",
+          "compiler": false,
+          "commits": 15,
+          "needed": 20,
+          "listed": false
+        },
+        {
+          "name": "tools/benchmark",
+          "compiler": false,
+          "commits": 1,
+          "needed": 20,
+          "listed": false
+        },
+        {
+          "name": "tools/compile-perf",
+          "compiler": false,
+          "commits": 3,
+          "needed": 20,
+          "listed": false
+        },
+        {
+          "name": "tools/coverage",
+          "compiler": false,
+          "commits": 2,
+          "needed": 20,
+          "listed": false
+        },
+        {
+          "name": "tools/gfx",
+          "compiler": false,
+          "commits": 11,
+          "needed": 20,
+          "listed": false
+        },
+        {
+          "name": "tools/gfx-unit-test",
+          "compiler": false,
+          "commits": 6,
+          "needed": 20,
+          "listed": false
+        },
+        {
+          "name": "tools/platform",
+          "compiler": false,
+          "commits": 1,
+          "needed": 20,
+          "listed": false
+        },
+        {
+          "name": "tools/render-test",
+          "compiler": false,
+          "commits": 30,
+          "needed": 20,
+          "listed": true
+        },
+        {
+          "name": "tools/slang-capability-generator",
+          "compiler": false,
+          "commits": 2,
+          "needed": 20,
+          "listed": false
+        },
+        {
+          "name": "tools/slang-core-module-cache",
+          "compiler": false,
+          "commits": 1,
+          "needed": 20,
+          "listed": false
+        },
+        {
+          "name": "tools/slang-cpp-parser",
+          "compiler": false,
+          "commits": 1,
+          "needed": 20,
+          "listed": false
+        },
+        {
+          "name": "tools/slang-fiddle",
+          "compiler": false,
+          "commits": 5,
+          "needed": 20,
+          "listed": false
+        },
+        {
+          "name": "tools/slang-generate",
+          "compiler": false,
+          "commits": 5,
+          "needed": 20,
+          "listed": false
+        },
+        {
+          "name": "tools/slang-lookup-generator",
+          "compiler": false,
+          "commits": 1,
+          "needed": 20,
+          "listed": false
+        },
+        {
+          "name": "tools/slang-reflection-test",
+          "compiler": false,
+          "commits": 2,
+          "needed": 20,
+          "listed": false
+        },
+        {
+          "name": "tools/slang-test",
+          "compiler": false,
+          "commits": 63,
+          "needed": 20,
+          "listed": true
+        },
+        {
+          "name": "tools/slang-unit-test",
+          "compiler": false,
+          "commits": 48,
+          "needed": 20,
+          "listed": true
+        },
+        {
+          "name": "tools/spvdb",
+          "compiler": false,
+          "commits": 2,
+          "needed": 20,
+          "listed": false
+        },
+        {
+          "name": "tools/test-process",
+          "compiler": false,
+          "commits": 1,
+          "needed": 20,
+          "listed": false
+        },
+        {
+          "name": "tools/test-server",
+          "compiler": false,
+          "commits": 10,
+          "needed": 20,
+          "listed": false
+        },
+        {
+          "name": "tools/unit-test",
+          "compiler": false,
+          "commits": 1,
+          "needed": 20,
+          "listed": false
+        }
+      ]
+    },
+    {
+      "login": "juliusikkala",
+      "generalist": false,
+      "compilerComponents": 0,
+      "requiredComponents": [
+        {
+          "name": "source/slang/semantic-checking",
+          "listed": false
+        }
+      ],
+      "components": [
+        {
+          "name": ".github",
+          "compiler": false,
+          "commits": 1,
+          "needed": 20,
+          "listed": false
+        },
+        {
+          "name": "cmake",
+          "compiler": false,
+          "commits": 2,
+          "needed": 20,
+          "listed": false
+        },
+        {
+          "name": "docs",
+          "compiler": false,
+          "commits": 8,
+          "needed": 20,
+          "listed": false
+        },
+        {
+          "name": "examples",
+          "compiler": false,
+          "commits": 1,
+          "needed": 20,
+          "listed": false
+        },
+        {
+          "name": "external",
+          "compiler": false,
+          "commits": 1,
+          "needed": 20,
+          "listed": false
+        },
+        {
+          "name": "include",
+          "compiler": false,
+          "commits": 3,
+          "needed": 20,
+          "listed": false
+        },
+        {
+          "name": "prelude",
+          "compiler": false,
+          "commits": 6,
+          "needed": 20,
+          "listed": false
+        },
+        {
+          "name": "source/compiler-core",
+          "compiler": false,
+          "commits": 4,
+          "needed": 20,
+          "listed": false
+        },
+        {
+          "name": "source/core",
+          "compiler": false,
+          "commits": 3,
+          "needed": 20,
+          "listed": false
+        },
+        {
+          "name": "source/slang",
+          "compiler": true,
+          "commits": 33,
+          "needed": 50,
+          "listed": false
+        },
+        {
+          "name": "source/slang-core-module",
+          "compiler": false,
+          "commits": 1,
+          "needed": 20,
+          "listed": false
+        },
+        {
+          "name": "source/slang-glslang",
+          "compiler": false,
+          "commits": 1,
+          "needed": 20,
+          "listed": false
+        },
+        {
+          "name": "source/slang-llvm",
+          "compiler": false,
+          "commits": 8,
+          "needed": 20,
+          "listed": false
+        },
+        {
+          "name": "source/slang-record-replay",
+          "compiler": false,
+          "commits": 1,
+          "needed": 20,
+          "listed": false
+        },
+        {
+          "name": "source/slang/ast",
+          "compiler": true,
+          "commits": 12,
+          "needed": 20,
+          "listed": false
+        },
+        {
+          "name": "source/slang/emission",
+          "compiler": true,
+          "commits": 16,
+          "needed": 20,
+          "listed": false
+        },
+        {
+          "name": "source/slang/ir",
+          "compiler": true,
+          "commits": 16,
+          "needed": 20,
+          "listed": false
+        },
+        {
+          "name": "source/slang/ir-passes",
+          "compiler": true,
+          "commits": 9,
+          "needed": 20,
+          "listed": false
+        },
+        {
+          "name": "source/slang/ir-passes/autodiff",
+          "compiler": true,
+          "commits": 1,
+          "needed": 20,
+          "listed": false
+        },
+        {
+          "name": "source/slang/ir-passes/backend-legalization",
+          "compiler": true,
+          "commits": 11,
+          "needed": 20,
+          "listed": false
+        },
+        {
+          "name": "source/slang/ir-passes/cpu",
+          "compiler": true,
+          "commits": 3,
+          "needed": 20,
+          "listed": false
+        },
+        {
+          "name": "source/slang/ir-passes/dynamic-dispatch",
+          "compiler": true,
+          "commits": 5,
+          "needed": 20,
+          "listed": false
+        },
+        {
+          "name": "source/slang/ir-passes/optimization",
+          "compiler": true,
+          "commits": 5,
+          "needed": 20,
+          "listed": false
+        },
+        {
+          "name": "source/slang/ir-passes/specialization",
+          "compiler": true,
+          "commits": 4,
+          "needed": 20,
+          "listed": false
+        },
+        {
+          "name": "source/slang/ir-passes/type-legalization",
+          "compiler": true,
+          "commits": 11,
+          "needed": 20,
+          "listed": false
+        },
+        {
+          "name": "source/slang/language-server",
+          "compiler": false,
+          "commits": 4,
+          "needed": 20,
+          "listed": false
+        },
+        {
+          "name": "source/slang/layout-and-binding",
+          "compiler": true,
+          "commits": 6,
+          "needed": 20,
+          "listed": false
+        },
+        {
+          "name": "source/slang/lower-to-ir",
+          "compiler": true,
+          "commits": 10,
+          "needed": 20,
+          "listed": false
+        },
+        {
+          "name": "source/slang/parser",
+          "compiler": true,
+          "commits": 9,
+          "needed": 20,
+          "listed": false
+        },
+        {
+          "name": "source/slang/semantic-checking",
+          "compiler": true,
+          "commits": 21,
+          "needed": 50,
+          "listed": false
+        },
+        {
+          "name": "tests",
+          "compiler": false,
+          "commits": 52,
+          "needed": 20,
+          "listed": true
+        },
+        {
+          "name": "tools/render-test",
+          "compiler": false,
+          "commits": 1,
+          "needed": 20,
+          "listed": false
+        }
+      ]
+    },
+    {
+      "login": "kaizhangNV",
+      "generalist": false,
+      "compilerComponents": 2,
+      "requiredComponents": [
+        {
+          "name": "source/slang/semantic-checking",
+          "listed": false
+        }
+      ],
+      "components": [
+        {
+          "name": "(root)",
+          "compiler": false,
+          "commits": 17,
+          "needed": 20,
+          "listed": false
+        },
+        {
+          "name": ".claude",
+          "compiler": false,
+          "commits": 1,
+          "needed": 20,
+          "listed": false
+        },
+        {
+          "name": ".github",
+          "compiler": false,
+          "commits": 26,
+          "needed": 20,
+          "listed": true
+        },
+        {
+          "name": "cmake",
+          "compiler": false,
+          "commits": 1,
+          "needed": 20,
+          "listed": false
+        },
+        {
+          "name": "docker",
+          "compiler": false,
+          "commits": 1,
+          "needed": 20,
+          "listed": false
+        },
+        {
+          "name": "docs",
+          "compiler": false,
+          "commits": 15,
+          "needed": 20,
+          "listed": false
+        },
+        {
+          "name": "examples",
+          "compiler": false,
+          "commits": 7,
+          "needed": 20,
+          "listed": false
+        },
+        {
+          "name": "external",
+          "compiler": false,
+          "commits": 8,
+          "needed": 20,
+          "listed": false
+        },
+        {
+          "name": "include",
+          "compiler": false,
+          "commits": 9,
+          "needed": 20,
+          "listed": false
+        },
+        {
+          "name": "prelude",
+          "compiler": false,
+          "commits": 8,
+          "needed": 20,
+          "listed": false
+        },
+        {
+          "name": "source/compiler-core",
+          "compiler": false,
+          "commits": 1,
+          "needed": 20,
+          "listed": false
+        },
+        {
+          "name": "source/core",
+          "compiler": false,
+          "commits": 10,
+          "needed": 20,
+          "listed": false
+        },
+        {
+          "name": "source/slang",
+          "compiler": true,
+          "commits": 67,
+          "needed": 50,
+          "listed": true
+        },
+        {
+          "name": "source/slang-record-replay",
+          "compiler": false,
+          "commits": 11,
+          "needed": 20,
+          "listed": false
+        },
+        {
+          "name": "source/slang-rt",
+          "compiler": false,
+          "commits": 1,
+          "needed": 20,
+          "listed": false
+        },
+        {
+          "name": "source/slang-wasm",
+          "compiler": false,
+          "commits": 5,
+          "needed": 20,
+          "listed": false
+        },
+        {
+          "name": "source/slang/ast",
+          "compiler": true,
+          "commits": 16,
+          "needed": 20,
+          "listed": false
+        },
+        {
+          "name": "source/slang/emission",
+          "compiler": true,
+          "commits": 23,
+          "needed": 20,
+          "listed": true
+        },
+        {
+          "name": "source/slang/ir",
+          "compiler": true,
+          "commits": 17,
+          "needed": 20,
+          "listed": false
+        },
+        {
+          "name": "source/slang/ir-passes",
+          "compiler": true,
+          "commits": 7,
+          "needed": 20,
+          "listed": false
+        },
+        {
+          "name": "source/slang/ir-passes/autodiff",
+          "compiler": true,
+          "commits": 9,
+          "needed": 20,
+          "listed": false
+        },
+        {
+          "name": "source/slang/ir-passes/backend-legalization",
+          "compiler": true,
+          "commits": 11,
+          "needed": 20,
+          "listed": false
+        },
+        {
+          "name": "source/slang/ir-passes/cpu",
+          "compiler": true,
+          "commits": 1,
+          "needed": 20,
+          "listed": false
+        },
+        {
+          "name": "source/slang/ir-passes/dynamic-dispatch",
+          "compiler": true,
+          "commits": 2,
+          "needed": 20,
+          "listed": false
+        },
+        {
+          "name": "source/slang/ir-passes/optimization",
+          "compiler": true,
+          "commits": 5,
+          "needed": 20,
+          "listed": false
+        },
+        {
+          "name": "source/slang/ir-passes/specialization",
+          "compiler": true,
+          "commits": 9,
+          "needed": 20,
+          "listed": false
+        },
+        {
+          "name": "source/slang/ir-passes/type-legalization",
+          "compiler": true,
+          "commits": 13,
+          "needed": 20,
+          "listed": false
+        },
+        {
+          "name": "source/slang/language-server",
+          "compiler": false,
+          "commits": 1,
+          "needed": 20,
+          "listed": false
+        },
+        {
+          "name": "source/slang/layout-and-binding",
+          "compiler": true,
+          "commits": 3,
+          "needed": 20,
+          "listed": false
+        },
+        {
+          "name": "source/slang/lower-to-ir",
+          "compiler": true,
+          "commits": 15,
+          "needed": 20,
+          "listed": false
+        },
+        {
+          "name": "source/slang/parser",
+          "compiler": true,
+          "commits": 4,
+          "needed": 20,
+          "listed": false
+        },
+        {
+          "name": "source/slang/preprocessor",
+          "compiler": true,
+          "commits": 1,
+          "needed": 20,
+          "listed": false
+        },
+        {
+          "name": "source/slang/semantic-checking",
+          "compiler": true,
+          "commits": 33,
+          "needed": 50,
+          "listed": false
+        },
+        {
+          "name": "source/slang/serialization",
+          "compiler": true,
+          "commits": 1,
+          "needed": 20,
+          "listed": false
+        },
+        {
+          "name": "source/slangc",
+          "compiler": false,
+          "commits": 1,
+          "needed": 20,
+          "listed": false
+        },
+        {
+          "name": "source/standard-modules",
+          "compiler": false,
+          "commits": 18,
+          "needed": 20,
+          "listed": false
+        },
+        {
+          "name": "tests",
+          "compiler": false,
+          "commits": 101,
+          "needed": 20,
+          "listed": true
+        },
+        {
+          "name": "tools",
+          "compiler": false,
+          "commits": 1,
+          "needed": 20,
+          "listed": false
+        },
+        {
+          "name": "tools/gfx",
+          "compiler": false,
+          "commits": 6,
+          "needed": 20,
+          "listed": false
+        },
+        {
+          "name": "tools/gfx-unit-test",
+          "compiler": false,
+          "commits": 4,
+          "needed": 20,
+          "listed": false
+        },
+        {
+          "name": "tools/platform",
+          "compiler": false,
+          "commits": 1,
+          "needed": 20,
+          "listed": false
+        },
+        {
+          "name": "tools/render-test",
+          "compiler": false,
+          "commits": 1,
+          "needed": 20,
+          "listed": false
+        },
+        {
+          "name": "tools/slang-generate",
+          "compiler": false,
+          "commits": 1,
+          "needed": 20,
+          "listed": false
+        },
+        {
+          "name": "tools/slang-reflection-test",
+          "compiler": false,
+          "commits": 1,
+          "needed": 20,
+          "listed": false
+        },
+        {
+          "name": "tools/slang-replay",
+          "compiler": false,
+          "commits": 3,
+          "needed": 20,
+          "listed": false
+        },
+        {
+          "name": "tools/slang-static-unit-test",
+          "compiler": false,
+          "commits": 1,
+          "needed": 20,
+          "listed": false
+        },
+        {
+          "name": "tools/slang-test",
+          "compiler": false,
+          "commits": 3,
+          "needed": 20,
+          "listed": false
+        },
+        {
+          "name": "tools/slang-unit-test",
+          "compiler": false,
+          "commits": 14,
+          "needed": 20,
+          "listed": false
+        }
+      ]
+    },
+    {
+      "login": "lujinwangnv",
+      "generalist": false,
+      "compilerComponents": 0,
+      "requiredComponents": [
+        {
+          "name": "source/slang/semantic-checking",
+          "listed": false
+        }
+      ],
+      "components": [
+        {
+          "name": "(root)",
+          "compiler": false,
+          "commits": 4,
+          "needed": 20,
+          "listed": false
+        },
+        {
+          "name": ".github",
+          "compiler": false,
+          "commits": 1,
+          "needed": 20,
+          "listed": false
+        },
+        {
+          "name": "docs",
+          "compiler": false,
+          "commits": 3,
+          "needed": 20,
+          "listed": false
+        },
+        {
+          "name": "external",
+          "compiler": false,
+          "commits": 3,
+          "needed": 20,
+          "listed": false
+        },
+        {
+          "name": "source/compiler-core",
+          "compiler": false,
+          "commits": 2,
+          "needed": 20,
+          "listed": false
+        },
+        {
+          "name": "source/core",
+          "compiler": false,
+          "commits": 2,
+          "needed": 20,
+          "listed": false
+        },
+        {
+          "name": "source/slang",
+          "compiler": true,
+          "commits": 8,
+          "needed": 50,
+          "listed": false
+        },
+        {
+          "name": "source/slang-glslang",
+          "compiler": false,
+          "commits": 1,
+          "needed": 20,
+          "listed": false
+        },
+        {
+          "name": "source/slang-monolithic-standard-module-library",
+          "compiler": false,
+          "commits": 1,
+          "needed": 20,
+          "listed": false
+        },
+        {
+          "name": "source/slang/ast",
+          "compiler": true,
+          "commits": 2,
+          "needed": 20,
+          "listed": false
+        },
+        {
+          "name": "source/slang/emission",
+          "compiler": true,
+          "commits": 9,
+          "needed": 20,
+          "listed": false
+        },
+        {
+          "name": "source/slang/ir",
+          "compiler": true,
+          "commits": 2,
+          "needed": 20,
+          "listed": false
+        },
+        {
+          "name": "source/slang/ir-passes",
+          "compiler": true,
+          "commits": 2,
+          "needed": 20,
+          "listed": false
+        },
+        {
+          "name": "source/slang/ir-passes/optimization",
+          "compiler": true,
+          "commits": 1,
+          "needed": 20,
+          "listed": false
+        },
+        {
+          "name": "source/slang/lower-to-ir",
+          "compiler": true,
+          "commits": 2,
+          "needed": 20,
+          "listed": false
+        },
+        {
+          "name": "source/slang/semantic-checking",
+          "compiler": true,
+          "commits": 4,
+          "needed": 50,
+          "listed": false
+        },
+        {
+          "name": "source/standard-modules",
+          "compiler": false,
+          "commits": 1,
+          "needed": 20,
+          "listed": false
+        },
+        {
+          "name": "tests",
+          "compiler": false,
+          "commits": 11,
+          "needed": 20,
+          "listed": false
+        },
+        {
+          "name": "tools",
+          "compiler": false,
+          "commits": 4,
+          "needed": 20,
+          "listed": false
+        },
+        {
+          "name": "tools/gfx",
+          "compiler": false,
+          "commits": 2,
+          "needed": 20,
+          "listed": false
+        },
+        {
+          "name": "tools/gfx-unit-test",
+          "compiler": false,
+          "commits": 1,
+          "needed": 20,
+          "listed": false
+        },
+        {
+          "name": "tools/platform",
+          "compiler": false,
+          "commits": 2,
+          "needed": 20,
+          "listed": false
+        },
+        {
+          "name": "tools/slang-fiddle",
+          "compiler": false,
+          "commits": 2,
+          "needed": 20,
+          "listed": false
+        },
+        {
+          "name": "tools/slang-generate-monolithic-standard-module-library",
+          "compiler": false,
+          "commits": 1,
+          "needed": 20,
+          "listed": false
+        },
+        {
+          "name": "tools/slang-test",
+          "compiler": false,
+          "commits": 1,
+          "needed": 20,
+          "listed": false
+        },
+        {
+          "name": "tools/slang-unit-test",
+          "compiler": false,
+          "commits": 1,
+          "needed": 20,
+          "listed": false
+        }
+      ]
+    },
+    {
+      "login": "pdeayton-nv",
+      "generalist": false,
+      "compilerComponents": 0,
+      "requiredComponents": [
+        {
+          "name": "source/slang/semantic-checking",
+          "listed": false
+        }
+      ],
+      "components": [
+        {
+          "name": "(root)",
+          "compiler": false,
+          "commits": 2,
+          "needed": 20,
+          "listed": false
+        },
+        {
+          "name": ".github",
+          "compiler": false,
+          "commits": 1,
+          "needed": 20,
+          "listed": false
+        },
+        {
+          "name": "docs",
+          "compiler": false,
+          "commits": 5,
+          "needed": 20,
+          "listed": false
+        },
+        {
+          "name": "external",
+          "compiler": false,
+          "commits": 2,
+          "needed": 20,
+          "listed": false
+        },
+        {
+          "name": "include",
+          "compiler": false,
+          "commits": 2,
+          "needed": 20,
+          "listed": false
+        },
+        {
+          "name": "source/compiler-core",
+          "compiler": false,
+          "commits": 3,
+          "needed": 20,
+          "listed": false
+        },
+        {
+          "name": "source/core",
+          "compiler": false,
+          "commits": 1,
+          "needed": 20,
+          "listed": false
+        },
+        {
+          "name": "source/slang",
+          "compiler": true,
+          "commits": 15,
+          "needed": 50,
+          "listed": false
+        },
+        {
+          "name": "source/slang/ast",
+          "compiler": true,
+          "commits": 3,
+          "needed": 20,
+          "listed": false
+        },
+        {
+          "name": "source/slang/emission",
+          "compiler": true,
+          "commits": 13,
+          "needed": 20,
+          "listed": false
+        },
+        {
+          "name": "source/slang/ir",
+          "compiler": true,
+          "commits": 10,
+          "needed": 20,
+          "listed": false
+        },
+        {
+          "name": "source/slang/ir-passes",
+          "compiler": true,
+          "commits": 6,
+          "needed": 20,
+          "listed": false
+        },
+        {
+          "name": "source/slang/ir-passes/autodiff",
+          "compiler": true,
+          "commits": 2,
+          "needed": 20,
+          "listed": false
+        },
+        {
+          "name": "source/slang/ir-passes/backend-legalization",
+          "compiler": true,
+          "commits": 6,
+          "needed": 20,
+          "listed": false
+        },
+        {
+          "name": "source/slang/ir-passes/dynamic-dispatch",
+          "compiler": true,
+          "commits": 2,
+          "needed": 20,
+          "listed": false
+        },
+        {
+          "name": "source/slang/ir-passes/optimization",
+          "compiler": true,
+          "commits": 5,
+          "needed": 20,
+          "listed": false
+        },
+        {
+          "name": "source/slang/ir-passes/specialization",
+          "compiler": true,
+          "commits": 5,
+          "needed": 20,
+          "listed": false
+        },
+        {
+          "name": "source/slang/ir-passes/type-legalization",
+          "compiler": true,
+          "commits": 6,
+          "needed": 20,
+          "listed": false
+        },
+        {
+          "name": "source/slang/layout-and-binding",
+          "compiler": true,
+          "commits": 2,
+          "needed": 20,
+          "listed": false
+        },
+        {
+          "name": "source/slang/lower-to-ir",
+          "compiler": true,
+          "commits": 4,
+          "needed": 20,
+          "listed": false
+        },
+        {
+          "name": "source/slang/parser",
+          "compiler": true,
+          "commits": 3,
+          "needed": 20,
+          "listed": false
+        },
+        {
+          "name": "source/slang/preprocessor",
+          "compiler": true,
+          "commits": 1,
+          "needed": 20,
+          "listed": false
+        },
+        {
+          "name": "source/slang/semantic-checking",
+          "compiler": true,
+          "commits": 4,
+          "needed": 50,
+          "listed": false
+        },
+        {
+          "name": "source/slang/serialization",
+          "compiler": true,
+          "commits": 1,
+          "needed": 20,
+          "listed": false
+        },
+        {
+          "name": "tests",
+          "compiler": false,
+          "commits": 34,
+          "needed": 20,
+          "listed": true
+        },
+        {
+          "name": "tools",
+          "compiler": false,
+          "commits": 1,
+          "needed": 20,
+          "listed": false
+        },
+        {
+          "name": "tools/slang-static-unit-test",
+          "compiler": false,
+          "commits": 1,
+          "needed": 20,
+          "listed": false
+        },
+        {
+          "name": "tools/slang-unit-test",
+          "compiler": false,
+          "commits": 2,
+          "needed": 20,
+          "listed": false
+        }
+      ]
+    },
+    {
+      "login": "saipraveenb25",
+      "generalist": true,
+      "compilerComponents": 8,
+      "requiredComponents": [
+        {
+          "name": "source/slang/semantic-checking",
+          "listed": true
+        }
+      ],
+      "components": [
+        {
+          "name": "(root)",
+          "compiler": false,
+          "commits": 1,
+          "needed": 20,
+          "listed": false
+        },
+        {
+          "name": ".github",
+          "compiler": false,
+          "commits": 1,
+          "needed": 20,
+          "listed": false
+        },
+        {
+          "name": "docs",
+          "compiler": false,
+          "commits": 19,
+          "needed": 20,
+          "listed": false
+        },
+        {
+          "name": "examples",
+          "compiler": false,
+          "commits": 1,
+          "needed": 20,
+          "listed": false
+        },
+        {
+          "name": "external",
+          "compiler": false,
+          "commits": 1,
+          "needed": 20,
+          "listed": false
+        },
+        {
+          "name": "include",
+          "compiler": false,
+          "commits": 7,
+          "needed": 20,
+          "listed": false
+        },
+        {
+          "name": "prelude",
+          "compiler": false,
+          "commits": 10,
+          "needed": 20,
+          "listed": false
+        },
+        {
+          "name": "source/compiler-core",
+          "compiler": false,
+          "commits": 1,
+          "needed": 20,
+          "listed": false
+        },
+        {
+          "name": "source/core",
+          "compiler": false,
+          "commits": 4,
+          "needed": 20,
+          "listed": false
+        },
+        {
+          "name": "source/slang",
+          "compiler": true,
+          "commits": 95,
+          "needed": 50,
+          "listed": true
+        },
+        {
+          "name": "source/slang-record-replay",
+          "compiler": false,
+          "commits": 2,
+          "needed": 20,
+          "listed": false
+        },
+        {
+          "name": "source/slang-wasm",
+          "compiler": false,
+          "commits": 2,
+          "needed": 20,
+          "listed": false
+        },
+        {
+          "name": "source/slang/ast",
+          "compiler": true,
+          "commits": 27,
+          "needed": 20,
+          "listed": true
+        },
+        {
+          "name": "source/slang/emission",
+          "compiler": true,
+          "commits": 11,
+          "needed": 20,
+          "listed": false
+        },
+        {
+          "name": "source/slang/ir",
+          "compiler": true,
+          "commits": 48,
+          "needed": 20,
+          "listed": true
+        },
+        {
+          "name": "source/slang/ir-passes",
+          "compiler": true,
+          "commits": 20,
+          "needed": 20,
+          "listed": true
+        },
+        {
+          "name": "source/slang/ir-passes/autodiff",
+          "compiler": true,
+          "commits": 101,
+          "needed": 20,
+          "listed": true
+        },
+        {
+          "name": "source/slang/ir-passes/backend-legalization",
+          "compiler": true,
+          "commits": 7,
+          "needed": 20,
+          "listed": false
+        },
+        {
+          "name": "source/slang/ir-passes/dynamic-dispatch",
+          "compiler": true,
+          "commits": 12,
+          "needed": 20,
+          "listed": false
+        },
+        {
+          "name": "source/slang/ir-passes/optimization",
+          "compiler": true,
+          "commits": 27,
+          "needed": 20,
+          "listed": true
+        },
+        {
+          "name": "source/slang/ir-passes/specialization",
+          "compiler": true,
+          "commits": 14,
+          "needed": 20,
+          "listed": false
+        },
+        {
+          "name": "source/slang/ir-passes/type-legalization",
+          "compiler": true,
+          "commits": 10,
+          "needed": 20,
+          "listed": false
+        },
+        {
+          "name": "source/slang/lower-to-ir",
+          "compiler": true,
+          "commits": 32,
+          "needed": 20,
+          "listed": true
+        },
+        {
+          "name": "source/slang/parser",
+          "compiler": true,
+          "commits": 7,
+          "needed": 20,
+          "listed": false
+        },
+        {
+          "name": "source/slang/semantic-checking",
+          "compiler": true,
+          "commits": 61,
+          "needed": 50,
+          "listed": true
+        },
+        {
+          "name": "source/standard-modules",
+          "compiler": false,
+          "commits": 1,
+          "needed": 20,
+          "listed": false
+        },
+        {
+          "name": "tests",
+          "compiler": false,
+          "commits": 147,
+          "needed": 20,
+          "listed": true
+        },
+        {
+          "name": "tools/gfx",
+          "compiler": false,
+          "commits": 1,
+          "needed": 20,
+          "listed": false
+        },
+        {
+          "name": "tools/slang-embed",
+          "compiler": false,
+          "commits": 2,
+          "needed": 20,
+          "listed": false
+        },
+        {
+          "name": "tools/slang-unit-test",
+          "compiler": false,
+          "commits": 10,
+          "needed": 20,
+          "listed": false
+        }
+      ]
+    },
+    {
+      "login": "skallweitNV",
+      "generalist": false,
+      "compilerComponents": 0,
+      "requiredComponents": [
+        {
+          "name": "source/slang/semantic-checking",
+          "listed": false
+        }
+      ],
+      "components": [
+        {
+          "name": "(root)",
+          "compiler": false,
+          "commits": 9,
+          "needed": 20,
+          "listed": false
+        },
+        {
+          "name": ".github",
+          "compiler": false,
+          "commits": 11,
+          "needed": 20,
+          "listed": false
+        },
+        {
+          "name": "cmake",
+          "compiler": false,
+          "commits": 2,
+          "needed": 20,
+          "listed": false
+        },
+        {
+          "name": "docs",
+          "compiler": false,
+          "commits": 1,
+          "needed": 20,
+          "listed": false
+        },
+        {
+          "name": "examples",
+          "compiler": false,
+          "commits": 5,
+          "needed": 20,
+          "listed": false
+        },
+        {
+          "name": "external",
+          "compiler": false,
+          "commits": 31,
+          "needed": 20,
+          "listed": true
+        },
+        {
+          "name": "include",
+          "compiler": false,
+          "commits": 16,
+          "needed": 20,
+          "listed": false
+        },
+        {
+          "name": "prelude",
+          "compiler": false,
+          "commits": 9,
+          "needed": 20,
+          "listed": false
+        },
+        {
+          "name": "source/compiler-core",
+          "compiler": false,
+          "commits": 7,
+          "needed": 20,
+          "listed": false
+        },
+        {
+          "name": "source/core",
+          "compiler": false,
+          "commits": 11,
+          "needed": 20,
+          "listed": false
+        },
+        {
+          "name": "source/slang",
+          "compiler": true,
+          "commits": 11,
+          "needed": 50,
+          "listed": false
+        },
+        {
+          "name": "source/slang-record-replay",
+          "compiler": false,
+          "commits": 2,
+          "needed": 20,
+          "listed": false
+        },
+        {
+          "name": "source/slang/emission",
+          "compiler": true,
+          "commits": 1,
+          "needed": 20,
+          "listed": false
+        },
+        {
+          "name": "source/slang/ir-passes/backend-legalization",
+          "compiler": true,
+          "commits": 1,
+          "needed": 20,
+          "listed": false
+        },
+        {
+          "name": "source/slang/layout-and-binding",
+          "compiler": true,
+          "commits": 1,
+          "needed": 20,
+          "listed": false
+        },
+        {
+          "name": "source/slang/preprocessor",
+          "compiler": true,
+          "commits": 1,
+          "needed": 20,
+          "listed": false
+        },
+        {
+          "name": "tests",
+          "compiler": false,
+          "commits": 13,
+          "needed": 20,
+          "listed": false
+        },
+        {
+          "name": "tools",
+          "compiler": false,
+          "commits": 1,
+          "needed": 20,
+          "listed": false
+        },
+        {
+          "name": "tools/gfx",
+          "compiler": false,
+          "commits": 31,
+          "needed": 20,
+          "listed": true
+        },
+        {
+          "name": "tools/gfx-unit-test",
+          "compiler": false,
+          "commits": 6,
+          "needed": 20,
+          "listed": false
+        },
+        {
+          "name": "tools/platform",
+          "compiler": false,
+          "commits": 1,
+          "needed": 20,
+          "listed": false
+        },
+        {
+          "name": "tools/render-test",
+          "compiler": false,
+          "commits": 15,
+          "needed": 20,
+          "listed": false
+        },
+        {
+          "name": "tools/slang-generate",
+          "compiler": false,
+          "commits": 1,
+          "needed": 20,
+          "listed": false
+        },
+        {
+          "name": "tools/slang-replay",
+          "compiler": false,
+          "commits": 1,
+          "needed": 20,
+          "listed": false
+        },
+        {
+          "name": "tools/slang-test",
+          "compiler": false,
+          "commits": 4,
+          "needed": 20,
+          "listed": false
+        },
+        {
+          "name": "tools/slang-unit-test",
+          "compiler": false,
+          "commits": 7,
+          "needed": 20,
+          "listed": false
+        },
+        {
+          "name": "tools/test-server",
+          "compiler": false,
+          "commits": 1,
+          "needed": 20,
+          "listed": false
+        }
+      ]
+    },
+    {
+      "login": "swoods-nv",
+      "generalist": false,
+      "compilerComponents": 0,
+      "requiredComponents": [
+        {
+          "name": "source/slang/semantic-checking",
+          "listed": false
+        }
+      ],
+      "components": [
+        {
+          "name": "(root)",
+          "compiler": false,
+          "commits": 2,
+          "needed": 20,
+          "listed": false
+        },
+        {
+          "name": ".github",
+          "compiler": false,
+          "commits": 2,
+          "needed": 20,
+          "listed": false
+        },
+        {
+          "name": "docs",
+          "compiler": false,
+          "commits": 2,
+          "needed": 20,
+          "listed": false
+        }
+      ]
+    },
+    {
+      "login": "szihs",
+      "generalist": false,
+      "compilerComponents": 0,
+      "requiredComponents": [
+        {
+          "name": "source/slang/semantic-checking",
+          "listed": false
+        }
+      ],
+      "components": [
+        {
+          "name": "(root)",
+          "compiler": false,
+          "commits": 12,
+          "needed": 20,
+          "listed": false
+        },
+        {
+          "name": ".claude",
+          "compiler": false,
+          "commits": 8,
+          "needed": 20,
+          "listed": false
+        },
+        {
+          "name": ".github",
+          "compiler": false,
+          "commits": 19,
+          "needed": 20,
+          "listed": false
+        },
+        {
+          "name": "cmake",
+          "compiler": false,
+          "commits": 2,
+          "needed": 20,
+          "listed": false
+        },
+        {
+          "name": "docs",
+          "compiler": false,
+          "commits": 8,
+          "needed": 20,
+          "listed": false
+        },
+        {
+          "name": "external",
+          "compiler": false,
+          "commits": 7,
+          "needed": 20,
+          "listed": false
+        },
+        {
+          "name": "extras",
+          "compiler": false,
+          "commits": 2,
+          "needed": 20,
+          "listed": false
+        },
+        {
+          "name": "prelude",
+          "compiler": false,
+          "commits": 19,
+          "needed": 20,
+          "listed": false
+        },
+        {
+          "name": "source/compiler-core",
+          "compiler": false,
+          "commits": 3,
+          "needed": 20,
+          "listed": false
+        },
+        {
+          "name": "source/core",
+          "compiler": false,
+          "commits": 2,
+          "needed": 20,
+          "listed": false
+        },
+        {
+          "name": "source/slang",
+          "compiler": true,
+          "commits": 31,
+          "needed": 50,
+          "listed": false
+        },
+        {
+          "name": "source/slang/ast",
+          "compiler": true,
+          "commits": 3,
+          "needed": 20,
+          "listed": false
+        },
+        {
+          "name": "source/slang/emission",
+          "compiler": true,
+          "commits": 11,
+          "needed": 20,
+          "listed": false
+        },
+        {
+          "name": "source/slang/ir",
+          "compiler": true,
+          "commits": 7,
+          "needed": 20,
+          "listed": false
+        },
+        {
+          "name": "source/slang/ir-passes",
+          "compiler": true,
+          "commits": 1,
+          "needed": 20,
+          "listed": false
+        },
+        {
+          "name": "source/slang/ir-passes/backend-legalization",
+          "compiler": true,
+          "commits": 6,
+          "needed": 20,
+          "listed": false
+        },
+        {
+          "name": "source/slang/ir-passes/type-legalization",
+          "compiler": true,
+          "commits": 1,
+          "needed": 20,
+          "listed": false
+        },
+        {
+          "name": "source/slang/language-server",
+          "compiler": false,
+          "commits": 1,
+          "needed": 20,
+          "listed": false
+        },
+        {
+          "name": "source/slang/layout-and-binding",
+          "compiler": true,
+          "commits": 1,
+          "needed": 20,
+          "listed": false
+        },
+        {
+          "name": "source/slang/lower-to-ir",
+          "compiler": true,
+          "commits": 2,
+          "needed": 20,
+          "listed": false
+        },
+        {
+          "name": "source/slang/semantic-checking",
+          "compiler": true,
+          "commits": 3,
+          "needed": 50,
+          "listed": false
+        },
+        {
+          "name": "tests",
+          "compiler": false,
+          "commits": 46,
+          "needed": 20,
+          "listed": true
+        },
+        {
+          "name": "tools/compile-perf",
+          "compiler": false,
+          "commits": 1,
+          "needed": 20,
+          "listed": false
+        },
+        {
+          "name": "tools/gfx-unit-test",
+          "compiler": false,
+          "commits": 1,
+          "needed": 20,
+          "listed": false
+        },
+        {
+          "name": "tools/render-test",
+          "compiler": false,
+          "commits": 1,
+          "needed": 20,
+          "listed": false
+        },
+        {
+          "name": "tools/slang-test",
+          "compiler": false,
+          "commits": 2,
+          "needed": 20,
+          "listed": false
+        }
+      ]
+    },
+    {
+      "login": "tangent-vector",
+      "generalist": true,
+      "compilerComponents": 15,
+      "requiredComponents": [
+        {
+          "name": "source/slang/semantic-checking",
+          "listed": true
+        }
+      ],
+      "components": [
+        {
+          "name": "(root)",
+          "compiler": false,
+          "commits": 26,
+          "needed": 20,
+          "listed": true
+        },
+        {
+          "name": ".claude",
+          "compiler": false,
+          "commits": 2,
+          "needed": 20,
+          "listed": false
+        },
+        {
+          "name": ".github",
+          "compiler": false,
+          "commits": 3,
+          "needed": 20,
+          "listed": false
+        },
+        {
+          "name": "cmake",
+          "compiler": false,
+          "commits": 1,
+          "needed": 20,
+          "listed": false
+        },
+        {
+          "name": "docs",
+          "compiler": false,
+          "commits": 32,
+          "needed": 20,
+          "listed": true
+        },
+        {
+          "name": "examples",
+          "compiler": false,
+          "commits": 6,
+          "needed": 20,
+          "listed": true
+        },
+        {
+          "name": "external",
+          "compiler": false,
+          "commits": 9,
+          "needed": 20,
+          "listed": true
+        },
+        {
+          "name": "extras",
+          "compiler": false,
+          "commits": 1,
+          "needed": 20,
+          "listed": false
+        },
+        {
+          "name": "generated",
+          "compiler": false,
+          "commits": 1,
+          "needed": 20,
+          "listed": false
+        },
+        {
+          "name": "include",
+          "compiler": false,
+          "commits": 29,
+          "needed": 20,
+          "listed": true
+        },
+        {
+          "name": "prelude",
+          "compiler": false,
+          "commits": 1,
+          "needed": 20,
+          "listed": false
+        },
+        {
+          "name": "source/compiler-core",
+          "compiler": false,
+          "commits": 21,
+          "needed": 20,
+          "listed": true
+        },
+        {
+          "name": "source/core",
+          "compiler": false,
+          "commits": 23,
+          "needed": 20,
+          "listed": true
+        },
+        {
+          "name": "source/slang",
+          "compiler": true,
+          "commits": 207,
+          "needed": 50,
+          "listed": true
+        },
+        {
+          "name": "source/slang-core-module",
+          "compiler": false,
+          "commits": 3,
+          "needed": 20,
+          "listed": false
+        },
+        {
+          "name": "source/slang-dispatcher",
+          "compiler": false,
+          "commits": 1,
+          "needed": 20,
+          "listed": false
+        },
+        {
+          "name": "source/slang-glslang",
+          "compiler": false,
+          "commits": 6,
+          "needed": 20,
+          "listed": false
+        },
+        {
+          "name": "source/slang-record-replay",
+          "compiler": false,
+          "commits": 1,
+          "needed": 20,
+          "listed": false
+        },
+        {
+          "name": "source/slang-wasm",
+          "compiler": false,
+          "commits": 1,
+          "needed": 20,
+          "listed": false
+        },
+        {
+          "name": "source/slang/ast",
+          "compiler": true,
+          "commits": 62,
+          "needed": 20,
+          "listed": true
+        },
+        {
+          "name": "source/slang/emission",
+          "compiler": true,
+          "commits": 9,
+          "needed": 20,
+          "listed": true
+        },
+        {
+          "name": "source/slang/ir",
+          "compiler": true,
+          "commits": 26,
+          "needed": 20,
+          "listed": true
+        },
+        {
+          "name": "source/slang/ir-passes",
+          "compiler": true,
+          "commits": 7,
+          "needed": 20,
+          "listed": true
+        },
+        {
+          "name": "source/slang/ir-passes/autodiff",
+          "compiler": true,
+          "commits": 2,
+          "needed": 20,
+          "listed": false
+        },
+        {
+          "name": "source/slang/ir-passes/backend-legalization",
+          "compiler": true,
+          "commits": 9,
+          "needed": 20,
+          "listed": true
+        },
+        {
+          "name": "source/slang/ir-passes/cpu",
+          "compiler": true,
+          "commits": 1,
+          "needed": 20,
+          "listed": false
+        },
+        {
+          "name": "source/slang/ir-passes/optimization",
+          "compiler": true,
+          "commits": 8,
+          "needed": 20,
+          "listed": true
+        },
+        {
+          "name": "source/slang/ir-passes/specialization",
+          "compiler": true,
+          "commits": 7,
+          "needed": 20,
+          "listed": true
+        },
+        {
+          "name": "source/slang/ir-passes/type-legalization",
+          "compiler": true,
+          "commits": 5,
+          "needed": 20,
+          "listed": true
+        },
+        {
+          "name": "source/slang/language-server",
+          "compiler": false,
+          "commits": 7,
+          "needed": 20,
+          "listed": false
+        },
+        {
+          "name": "source/slang/layout-and-binding",
+          "compiler": true,
+          "commits": 38,
+          "needed": 20,
+          "listed": true
+        },
+        {
+          "name": "source/slang/lower-to-ir",
+          "compiler": true,
+          "commits": 35,
+          "needed": 20,
+          "listed": true
+        },
+        {
+          "name": "source/slang/parser",
+          "compiler": true,
+          "commits": 57,
+          "needed": 20,
+          "listed": true
+        },
+        {
+          "name": "source/slang/preprocessor",
+          "compiler": true,
+          "commits": 19,
+          "needed": 20,
+          "listed": true
+        },
+        {
+          "name": "source/slang/semantic-checking",
+          "compiler": true,
+          "commits": 44,
+          "needed": 50,
+          "listed": true
+        },
+        {
+          "name": "source/slang/serialization",
+          "compiler": true,
+          "commits": 15,
+          "needed": 20,
+          "listed": true
+        },
+        {
+          "name": "source/slangc",
+          "compiler": false,
+          "commits": 8,
+          "needed": 20,
+          "listed": false
+        },
+        {
+          "name": "source/standard-modules",
+          "compiler": false,
+          "commits": 7,
+          "needed": 20,
+          "listed": false
+        },
+        {
+          "name": "tests",
+          "compiler": false,
+          "commits": 114,
+          "needed": 20,
+          "listed": true
+        },
+        {
+          "name": "tools",
+          "compiler": false,
+          "commits": 3,
+          "needed": 20,
+          "listed": false
+        },
+        {
+          "name": "tools/gfx",
+          "compiler": false,
+          "commits": 4,
+          "needed": 20,
+          "listed": true
+        },
+        {
+          "name": "tools/gfx-unit-test",
+          "compiler": false,
+          "commits": 2,
+          "needed": 20,
+          "listed": false
+        },
+        {
+          "name": "tools/render-test",
+          "compiler": false,
+          "commits": 7,
+          "needed": 20,
+          "listed": true
+        },
+        {
+          "name": "tools/slang-capability-generator",
+          "compiler": false,
+          "commits": 2,
+          "needed": 20,
+          "listed": false
+        },
+        {
+          "name": "tools/slang-cpp-parser",
+          "compiler": false,
+          "commits": 2,
+          "needed": 20,
+          "listed": false
+        },
+        {
+          "name": "tools/slang-fiddle",
+          "compiler": false,
+          "commits": 5,
+          "needed": 20,
+          "listed": false
+        },
+        {
+          "name": "tools/slang-generate",
+          "compiler": false,
+          "commits": 1,
+          "needed": 20,
+          "listed": false
+        },
+        {
+          "name": "tools/slang-static-unit-test",
+          "compiler": false,
+          "commits": 5,
+          "needed": 20,
+          "listed": false
+        },
+        {
+          "name": "tools/slang-test",
+          "compiler": false,
+          "commits": 13,
+          "needed": 20,
+          "listed": true
+        },
+        {
+          "name": "tools/slang-unit-test",
+          "compiler": false,
+          "commits": 8,
+          "needed": 20,
+          "listed": false
+        }
+      ]
+    }
+  ]
+}
