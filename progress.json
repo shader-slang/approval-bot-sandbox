@@ -1,6 +1,6 @@
 {
   "updated": "2026-12-14",
-  "commit": "c89babb26",
+  "commit": "f982fb598",
   "rules": "https://github.com/shader-slang/slang/blob/master/.github/workflows/check-review-policy.md",
   "generalist": {
     "compilerComponents": 8,
@@ -40,7 +40,7 @@
         {
           "name": ".github",
           "compiler": false,
-          "commits": 89,
+          "commits": 90,
           "needed": 20,
           "listed": true
         },
