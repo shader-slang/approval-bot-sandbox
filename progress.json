@@ -3772,47 +3772,6 @@
       ]
     },
     {
-      "login": "KhronosWebservices",
-      "generalist": false,
-      "compilerComponents": 0,
-      "requiredComponents": [
-        {
-          "name": "source/slang/semantic-checking",
-          "listed": false
-        }
-      ],
-      "components": [
-        {
-          "name": "(root)",
-          "compiler": false,
-          "commits": 3,
-          "needed": 20,
-          "listed": false
-        },
-        {
-          "name": ".github",
-          "compiler": false,
-          "commits": 1,
-          "needed": 20,
-          "listed": false
-        },
-        {
-          "name": "LICENSES",
-          "compiler": false,
-          "commits": 2,
-          "needed": 20,
-          "listed": false
-        },
-        {
-          "name": "docs",
-          "compiler": false,
-          "commits": 2,
-          "needed": 20,
-          "listed": false
-        }
-      ]
-    },
-    {
       "login": "lujinwangnv",
       "generalist": false,
       "compilerComponents": 0,
@@ -4532,18 +4491,6 @@
           "listed": false
         }
       ]
-    },
-    {
-      "login": "nvrci",
-      "generalist": false,
-      "compilerComponents": 0,
-      "requiredComponents": [
-        {
-          "name": "source/slang/semantic-checking",
-          "listed": false
-        }
-      ],
-      "components": []
     },
     {
       "login": "pdeayton-nv",
@@ -5480,18 +5427,6 @@
           "listed": false
         }
       ]
-    },
-    {
-      "login": "slang-gitprotect-backups",
-      "generalist": false,
-      "compilerComponents": 0,
-      "requiredComponents": [
-        {
-          "name": "source/slang/semantic-checking",
-          "listed": false
-        }
-      ],
-      "components": []
     },
     {
       "login": "swoods-nv",
