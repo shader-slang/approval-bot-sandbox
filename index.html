@@ -28,7 +28,9 @@
         --line: #d0d7de;
         --grid: #eaeef2;
         --good: #1a7f37;
+        --good-surface: #dafbe1;
         --short: #9a6700;
+        --short-surface: #fff8c5;
         --bad: #cf222e;
         --series-1: #257de0;
         --series-2: #f47230;
@@ -44,7 +46,9 @@
           --line: #30363d;
           --grid: #21262d;
           --good: #3fb950;
+          --good-surface: rgba(46, 160, 67, 0.15);
           --short: #d29922;
+          --short-surface: rgba(187, 128, 9, 0.15);
           --bad: #f85149;
           --series-1: #338ced;
           --series-2: #e76624;
@@ -139,6 +143,21 @@
         font-size: 1.7rem;
         font-weight: 600;
         line-height: 1.35;
+      }
+      .badge {
+        display: inline-block;
+        padding: 0.05rem 0.7rem;
+        border: 1px solid currentColor;
+        border-radius: 999px;
+        font-size: 0.9em;
+        font-weight: 600;
+        white-space: nowrap;
+        color: var(--short);
+        background: var(--short-surface);
+      }
+      .badge.earned {
+        color: var(--good);
+        background: var(--good-surface);
       }
       .better {
         color: var(--good);
@@ -713,7 +732,7 @@
       // the table of their numbers.
       function weeklyCharts(reviews, weekly) {
         return [
-          el("h3", null, "Wait for the first approval"),
+          el("h3", null, "Wait for the First Approval"),
           el(
             "p",
             { className: "secondary" },
@@ -721,7 +740,7 @@
               "for the pull requests that merged in each week. Nights and weekends count.",
           ),
           approvalChart(reviews, weekly),
-          el("h3", null, "Merged pull requests"),
+          el("h3", null, "Merged Pull Requests"),
           mergedChart(reviews, weekly),
           weeklyTable(reviews, weekly),
         ];
@@ -814,7 +833,7 @@
         const reviews = progress.reviews;
         const count = reviews.weeks.length;
         return [
-          el("h2", null, "Review times"),
+          el("h2", null, "Review Times"),
           el(
             "p",
             null,
@@ -825,9 +844,9 @@
           ),
           teamTiles(reviews),
           weeklyCharts(reviews, reviews.team.weekly),
-          el("h3", null, `By author, over the ${count} weeks`),
+          el("h3", null, `By Author, over the ${count} Weeks`),
           authorTable(reviews),
-          el("h3", null, "Waiting for a first review"),
+          el("h3", null, "Waiting for a First Review"),
           waitingTable(progress),
         ];
       }
@@ -839,7 +858,7 @@
         const count = reviews.weeks.length;
         // GitHub logins are not case sensitive.
         const found = Object.keys(reviews.authors).find((name) => name.toLowerCase() === login.toLowerCase());
-        const heading = el("h2", null, "Review times of the pull requests of ", code(login));
+        const heading = el("h2", null, "Review Times");
         if (!found) return [heading, el("p", null, `No pull request of this account merged in the last ${count} weeks.`)];
         const author = reviews.authors[found];
         return [
@@ -847,7 +866,7 @@
           el(
             "p",
             null,
-            `How long the pull requests of this account waited for an approval, over the last ${count} weeks. `,
+            `How long the pull requests of the author waited for an approval, over the last ${count} weeks. `,
             el("a", { href: progress.rules + "#review-times" }, "How the numbers are defined"),
             ".",
           ),
@@ -856,13 +875,17 @@
         ];
       }
 
-      // Returns the sentences that say what a generalist is.
+      // Returns the label that says whether the generalist status is earned.
+      const statusBadge = (earned) =>
+        el("span", { className: earned ? "badge earned" : "badge" }, earned ? "Earned" : "Not Earned");
+
+      // Returns the sentences that say what the generalist status gives.
       function generalistRule(progress) {
         const rule = progress.generalist;
         return [
-          "A generalist is qualified for every component but ",
+          "A generalist is trusted in every component but ",
           ...codeList(rule.notQualifiedFor),
-          ", and only a generalist is qualified for ",
+          ", and only a generalist is trusted in ",
           ...codeList(rule.onlyGeneralists),
           ".",
         ];
@@ -894,27 +917,33 @@
       }
 
       // Renders the page of one committer. It has the same parts for everyone:
-      // the review times of the committer's pull requests, the requirements of
-      // a generalist, then the commits in the components that list the account
-      // and in the ones that do not.
+      // the generalist status, the components the committer is trusted in, the
+      // review times of the committer's pull requests, and the components the
+      // committer is not trusted in yet.
+      //
+      // A committer qualifies for a component by their commits in it, and the
+      // data marks such a component as listed. Being trusted in a component
+      // is what the policy makes of it: a generalist is trusted in components
+      // they did not qualify for, and some components need more than
+      // qualifying.
       function committerPage(progress, committer) {
-        const needed = progress.generalist.compilerComponents;
-        const listed = committer.components.filter((component) => component.listed);
-        // The components nearest to listing the account come first.
+        const rule = progress.generalist;
+        const needed = rule.compilerComponents;
+        const isTrusted = (component) =>
+          committer.generalist
+            ? component.listed || !rule.notQualifiedFor.includes(component.name)
+            : component.listed && !rule.onlyGeneralists.includes(component.name);
+        const trusted = committer.components.filter(isTrusted);
+        // The components nearest to qualifying come first.
         const others = committer.components
-          .filter((component) => !component.listed)
+          .filter((component) => !isTrusted(component))
           .sort((a, b) => b.commits / b.needed - a.commits / a.needed || a.name.localeCompare(b.name));
         const parts = [
           el("p", null, el("a", { href: "#" }, "All committers")),
           el("h1", null, "Review policy: ", code(committer.login)),
-          progress.reviews ? authorReviews(progress, committer.login) : [],
-          el("h2", null, "Generalist"),
-          el(
-            "p",
-            null,
-            ...generalistRule(progress),
-            " An account is a generalist when it meets every requirement in this table:",
-          ),
+          el("h2", null, "Generalist Status"),
+          el("p", null, statusBadge(committer.generalist)),
+          el("p", null, ...generalistRule(progress), " The status is earned by meeting every requirement in this table:"),
           el(
             "table",
             null,
@@ -922,61 +951,91 @@
             el(
               "tr",
               null,
-              el("td", null, `Listed for at least ${needed} compiler components`),
-              barCell(committer.compilerComponents, needed, `listed for ${committer.compilerComponents}`),
+              el("td", null, `Qualified for at least ${needed} compiler components`),
+              barCell(committer.compilerComponents, needed, `qualified for ${committer.compilerComponents}`),
               metCell(committer.compilerComponents >= needed),
             ),
             committer.requiredComponents.map((component) =>
               el(
                 "tr",
                 null,
-                el("td", null, "Listed for ", code(component.name)),
-                el("td", null, component.listed ? "listed" : "not listed"),
+                el("td", null, "Qualified for ", code(component.name)),
+                el("td", null, component.listed ? "qualified" : "not qualified"),
                 metCell(component.listed),
               ),
             ),
           ),
-          el("p", null, code(committer.login), committer.generalist ? " is a generalist." : " is not a generalist."),
+          el(
+            "p",
+            { className: "secondary" },
+            "A committer qualifies for a component once their commits on the default branch reach the number " +
+              "that the component needs.",
+          ),
+          el("h2", null, "Trusted Components"),
+          el(
+            "p",
+            null,
+            "Pull requests from the author that modify these components are eligible for auto-approval. ",
+            el("a", { href: progress.rules + "#the-rules" }, "The other rules of the policy"),
+            " apply as well.",
+            committer.generalist
+              ? " As a generalist, the author is trusted in every component of the repository" +
+                  (others.length ? " but the ones under Components Not Yet Trusted" : "") +
+                  ", also in one that is not in this table."
+              : "",
+          ),
+          trusted.length ? componentTable(trusted) : el("p", null, "The author is not trusted in a component yet."),
         ];
-        if (listed.length) {
-          parts.push(el("h2", null, "Components that list the account"), componentTable(listed));
-          if (listed.some((component) => component.commits < component.needed))
-            parts.push(
-              el(
-                "p",
-                null,
-                "A component can list an account that has fewer commits than the component needs, because " +
-                  "the list is also edited by hand, for example for commits that GitHub no longer attributes " +
-                  "to the account. Such an edit is a pull request that is reviewed.",
-              ),
-            );
-        }
-        if (others.length)
+        if (trusted.some((component) => component.listed && component.commits < component.needed))
           parts.push(
-            el("h2", null, "Components that do not list the account"),
-            componentTable(others),
-            el("p", null, "The weekly update of the list proposes a component once its commits are enough."),
+            el(
+              "p",
+              { className: "secondary" },
+              "An author can qualify for a component with fewer commits than the component needs, because the " +
+                "list of who qualifies is also edited by hand, for example for commits that GitHub no longer " +
+                "attributes to the account. Such an edit is a pull request that is reviewed.",
+            ),
           );
+        if (progress.reviews) parts.push(authorReviews(progress, committer.login));
+        if (others.length) {
+          const generalistOnly = others.filter((component) => component.listed).map((component) => component.name);
+          parts.push(
+            el("h2", null, "Components Not Yet Trusted"),
+            el(
+              "p",
+              null,
+              "Pull requests from the author that modify these components need a human review. ",
+              committer.generalist
+                ? "The generalist status does not cover these components; the author's own commits have to " +
+                    "reach the number that the component needs."
+                : "A component becomes trusted once the author's commits reach the number that it needs: the " +
+                    "weekly update of the list then proposes it.",
+              generalistOnly.length ? [" The author qualifies for ", codeList(generalistOnly)].flat() : [],
+              generalistOnly.length ? ", which is trusted only with the generalist status." : "",
+            ),
+            componentTable(others),
+          );
+        }
         return parts;
       }
 
       // Renders the first page: the review times of the whole team, then the
       // list of all committers with how each stands against the requirements
-      // of a generalist.
+      // of the generalist status.
       function indexPage(progress) {
         const needed = progress.generalist.compilerComponents;
         const required = progress.committers.length ? progress.committers[0].requiredComponents : [];
         return [
           el("h1", null, "Slang review policy"),
           progress.reviews ? teamReviews(progress) : [],
-          el("h2", null, "Progress of the committers"),
+          el("h2", null, "Progress of the Committers"),
           el(
             "p",
             null,
-            "Each committer has a page with their commits in each component, next to the number that the " +
-              "component needs. ",
+            "Each committer has a page with the components they are trusted in, and their commits in each " +
+              "component next to the number that the component needs. ",
             ...generalistRule(progress),
-            ` An account is a generalist when it is listed for at least ${needed} compiler components` +
+            ` The generalist status is earned by qualifying for at least ${needed} compiler components` +
               (required.length ? ", with " : ""),
             ...codeList(required.map((component) => component.name)),
             required.length ? " among them." : ".",
@@ -988,17 +1047,17 @@
               "tr",
               null,
               el("th", null, "Committer"),
-              el("th", null, "Generalist"),
-              el("th", null, "Compiler components that list the account"),
-              required.map((component) => el("th", null, "Listed for ", code(component.name))),
-              el("th", null, "Components that list the account"),
+              el("th", null, "Generalist status"),
+              el("th", null, "Compiler components qualified for"),
+              required.map((component) => el("th", null, "Qualified for ", code(component.name))),
+              el("th", null, "Components qualified for"),
             ),
             progress.committers.map((committer) =>
               el(
                 "tr",
                 null,
                 el("td", null, committerLink(committer.login)),
-                el("td", { className: committer.generalist ? "met" : "" }, committer.generalist ? "yes" : "no"),
+                el("td", null, statusBadge(committer.generalist)),
                 barCell(committer.compilerComponents, needed, `${committer.compilerComponents} of ${needed}`),
                 committer.requiredComponents.map((component) => el("td", null, component.listed ? "yes" : "no")),
                 el(
